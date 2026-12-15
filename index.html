@@ -751,7 +751,7 @@
 
     function loadState() {
       try {
-        const raw = localStorage.getItem("wina_state_v7");
+        const raw = localStorage.getItem("wina_state_v9");
         if (!raw) return getDefaultState();
         const parsed = JSON.parse(raw);
         if (!Array.isArray(parsed.markets) || !parsed.markets.length) return getDefaultState();
@@ -771,7 +771,7 @@
         state.users[currentEmail].balance = balance;
         state.users[currentEmail].name = playerName;
       }
-      localStorage.setItem("wina_state_v7", JSON.stringify(state));
+      localStorage.setItem("wina_state_v9", JSON.stringify(state));
       localStorage.setItem("wina_balance", String(balance));
     }
 
@@ -867,7 +867,7 @@
       saveLocal();
       if (!FIREBASE_DB_URL) return;
       const base = FIREBASE_DB_URL.replace(/\/+$/, "");
-      await fetch(`${base}/winamalta_v7.json`, {
+      await fetch(`${base}/winamalta_v9.json`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(state)
@@ -881,7 +881,7 @@
         return;
       }
       const base = FIREBASE_DB_URL.replace(/\/+$/, "");
-      const url = `${base}/winamalta_v7.json`;
+      const url = `${base}/winamalta_v9.json`;
 
       const pull = async () => {
         try {
