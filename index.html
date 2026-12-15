@@ -8,219 +8,138 @@
   <meta name="apple-mobile-web-app-title" content="WINAMALTA" />
   <link rel="icon" type="image/jpeg" href="IMG_2720.jpeg" />
   <link rel="apple-touch-icon" href="IMG_2720.jpeg" />
-  <title>WINAMALTA • Especiales y Supercuota</title>
+  <title>WINAMALTA • Deportes y Especiales</title>
   <style>
     :root {
-      --bg-base: #0b0b0d;
-      --bg-surface: #131318;
-      --bg-card: #191921;
-      --bg-pill: #23232e;
-      --border-subtle: rgba(255, 255, 255, 0.09);
-      --text-main: #ffffff;
-      --text-muted: #9ca3af;
-      --red-wina: #e11d2e;
-      --red-wina-dark: #990f1b;
-      --gold-wina: #f5b800;
-      --gold-bright: #ffd43b;
-      --green-ok: #16a34a;
+      --bg-wina: #0d0d0f;
+      --bg-bar: #16161a;
+      --bg-row: #1c1c22;
+      --bg-row-hover: #24242c;
+      --bg-odd: #2a2a33;
+      --bg-odd-selected: #3a1117;
+      --border-wina: #2d2d37;
+      --text-primary: #ffffff;
+      --text-secondary: #a1a1aa;
+      --wina-red: #e30613;
+      --wina-red-dark: #9e040d;
+      --wina-yellow: #ffd000;
+      --wina-green: #16a34a;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg-base);
-      color: var(--text-main);
-      padding-bottom: 90px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-wina);
+      color: var(--text-primary);
+      padding-bottom: 96px;
     }
 
-    header {
+    .wina-header {
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 30;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 13px 16px;
-      background: rgba(11, 11, 13, 0.94);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border-subtle);
+      padding: 10px 14px;
+      background: var(--bg-bar);
+      border-bottom: 2px solid var(--wina-red);
     }
 
-    .brand {
+    .wina-brand {
       display: flex;
       align-items: center;
       gap: 8px;
     }
 
-    .brand-icon {
-      width: 28px;
-      height: 28px;
-      border-radius: 7px;
+    .wina-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
       object-fit: cover;
-      border: 1px solid rgba(245, 184, 0, 0.45);
+      border: 1px solid rgba(255, 208, 0, 0.5);
     }
 
-    .brand-logo {
+    .wina-wordmark {
+      background: var(--wina-red);
+      color: #fff;
       font-weight: 950;
       font-style: italic;
-      font-size: 19px;
-      letter-spacing: -0.5px;
-      color: #fff;
-      background: linear-gradient(135deg, var(--red-wina), var(--red-wina-dark));
-      padding: 5px 10px;
-      border-radius: 8px;
-      transform: skewX(-8deg);
+      font-size: 17px;
+      letter-spacing: -0.4px;
+      padding: 4px 9px;
+      border-radius: 5px;
+      transform: skewX(-9deg);
+      display: inline-block;
     }
 
-    .sync-badge {
+    .wina-live-pill {
       font-size: 10px;
-      font-weight: 800;
-      padding: 4px 8px;
-      border-radius: 999px;
-      background: var(--bg-pill);
-      color: var(--gold-wina);
-      border: 1px solid rgba(245, 184, 0, 0.25);
+      font-weight: 900;
+      text-transform: uppercase;
+      padding: 3px 7px;
+      border-radius: 4px;
+      background: #25252e;
+      color: var(--wina-yellow);
     }
 
-    .wallet-box { text-align: right; }
-    .wallet-label { font-size: 10px; color: var(--text-muted); text-transform: uppercase; }
-    .wallet-balance { font-size: 16px; font-weight: 900; color: var(--gold-bright); }
-
-    main {
-      max-width: 640px;
-      margin: 0 auto;
-      padding: 14px;
+    .wina-right-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
-    .auth-card {
-      background: var(--bg-card);
-      border: 1px solid rgba(245, 184, 0, 0.28);
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 14px;
+    .wina-wallet {
+      text-align: right;
     }
 
-    .auth-title {
+    .wina-wallet-sub {
+      font-size: 9px;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      letter-spacing: 0.4px;
+    }
+
+    .wina-wallet-val {
       font-size: 15px;
       font-weight: 900;
-      margin: 0 0 4px;
+      color: var(--wina-yellow);
     }
 
-    .auth-sub {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin: 0 0 10px;
-      line-height: 1.35;
-    }
-
-    .auth-fields {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    @media (max-width: 480px) {
-      .auth-fields { grid-template-columns: 1fr; }
-    }
-
-    .auth-fields input {
-      width: 100%;
-      background: var(--bg-surface);
+    .wina-admin-toggle {
+      background: var(--bg-odd);
       color: #fff;
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 14px;
-    }
-
-    .auth-actions {
-      display: flex;
-      gap: 8px;
-    }
-
-    .btn-auth-main {
-      flex: 1;
-      background: linear-gradient(180deg, var(--gold-bright), var(--gold-wina));
-      color: #0d0d10;
-      border: none;
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 13px;
-      font-weight: 900;
-      cursor: pointer;
-    }
-
-    .btn-auth-sec {
-      background: var(--bg-pill);
-      color: #fff;
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 13px;
+      border: 1px solid var(--border-wina);
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-size: 11px;
       font-weight: 800;
+      text-transform: uppercase;
       cursor: pointer;
     }
 
-    .session-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
+    .wina-admin-toggle.active {
+      background: var(--wina-yellow);
+      color: #111;
+      border-color: var(--wina-yellow);
     }
 
-    .top-controls {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 14px;
-      align-items: center;
-    }
-
-    .top-controls input {
-      flex: 1;
-      background: var(--bg-surface);
-      color: #fff;
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 14px;
-    }
-
-    .btn-admin {
-      background: var(--bg-pill);
-      color: var(--gold-bright);
-      border: 1px solid rgba(245, 184, 0, 0.35);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .btn-admin.active {
-      background: var(--gold-wina);
-      color: #0d0d10;
-    }
-
-    /* === AVISO FLOTANTE DE NUEVA SUPERCUOTA === */
     #superAlertBanner {
       position: fixed;
-      top: 66px;
+      top: 58px;
       left: 50%;
       transform: translate(-50%, -160%);
-      width: calc(100% - 24px);
-      max-width: 616px;
+      width: calc(100% - 20px);
+      max-width: 620px;
       z-index: 9500;
-      background: linear-gradient(135deg, #1d1404 0%, #2a0b12 55%, #14141a 100%);
-      border: 2px solid var(--gold-bright);
-      border-radius: 16px;
-      padding: 12px 14px;
-      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.85), 0 0 28px rgba(245, 184, 0, 0.45);
-      transition: transform 0.35s cubic-bezier(0.22, 1.35, 0.36, 1), opacity 0.25s ease;
+      background: #1a1508;
+      border: 2px solid var(--wina-yellow);
+      border-radius: 8px;
+      padding: 10px 12px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.85);
+      transition: transform 0.3s ease, opacity 0.25s ease;
       opacity: 0;
       pointer-events: none;
     }
@@ -238,342 +157,367 @@
       margin-bottom: 4px;
     }
 
-    .super-alert-pill {
+    .super-alert-tag {
+      background: var(--wina-red);
+      color: #fff;
       font-size: 10px;
-      font-weight: 950;
+      font-weight: 900;
       font-style: italic;
-      letter-spacing: 0.8px;
+      padding: 2px 7px;
+      border-radius: 3px;
       text-transform: uppercase;
-      background: var(--gold-bright);
-      color: #0b0b0d;
-      padding: 3px 8px;
-      border-radius: 999px;
-      transform: skewX(-8deg);
     }
 
     .super-alert-close {
       background: transparent;
       border: none;
-      color: #d1d5db;
-      font-size: 16px;
+      color: var(--text-secondary);
+      font-size: 15px;
       font-weight: 800;
       cursor: pointer;
-      padding: 0 4px;
     }
 
-    .super-alert-msg {
-      font-size: 14px;
+    .super-alert-body {
+      font-size: 13px;
       font-weight: 800;
       color: #fff;
-      line-height: 1.3;
     }
 
     .super-alert-odd {
-      color: var(--gold-bright);
-      font-style: italic;
+      color: var(--wina-yellow);
       font-weight: 950;
     }
 
-    /* === GRAN SUPERCUOTA DESTACADA === */
-    .super-card {
-      background: linear-gradient(155deg, rgba(225, 29, 46, 0.28) 0%, #191923 55%, #111116 100%);
-      border: 2px solid var(--gold-wina);
-      border-radius: 18px;
-      padding: 15px;
-      margin-bottom: 14px;
-      box-shadow: 0 0 28px rgba(245, 184, 0, 0.2);
-      animation: superPulse 2.4s infinite ease-in-out;
+    .wina-wrap {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 10px;
     }
 
-    @keyframes superPulse {
-      0%, 100% { box-shadow: 0 0 20px rgba(245, 184, 0, 0.18); }
-      50% { box-shadow: 0 0 34px rgba(245, 184, 0, 0.42); }
+    .wina-top-strip {
+      background: var(--bg-bar);
+      border: 1px solid var(--border-wina);
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 10px;
     }
 
-    .super-header {
+    .wina-auth-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    @media (max-width: 480px) {
+      .wina-auth-grid { grid-template-columns: 1fr; }
+    }
+
+    .wina-input {
+      width: 100%;
+      background: var(--bg-wina);
+      color: #fff;
+      border: 1px solid var(--border-wina);
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 13px;
+    }
+
+    .wina-auth-btns {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-wina-yellow {
+      flex: 1;
+      background: var(--wina-yellow);
+      color: #111;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .btn-wina-dark {
+      background: var(--bg-odd);
+      color: #fff;
+      border: 1px solid var(--border-wina);
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .wina-session-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
       margin-bottom: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-wina);
+      font-size: 12px;
     }
 
-    .super-badge {
+    .wina-super-box {
+      background: #171419;
+      border: 1.5px solid var(--wina-yellow);
+      border-radius: 8px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    .wina-super-head {
+      background: linear-gradient(90deg, var(--wina-red), #2b1d02);
+      padding: 7px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       font-size: 11px;
       font-weight: 950;
       font-style: italic;
       text-transform: uppercase;
-      letter-spacing: 0.7px;
-      color: #0d0d10;
-      background: linear-gradient(180deg, var(--gold-bright), var(--gold-wina));
-      padding: 4px 10px;
-      border-radius: 999px;
-      transform: skewX(-8deg);
+      letter-spacing: 0.5px;
     }
 
-    .super-title {
-      font-size: 18px;
-      font-weight: 900;
-      margin: 0 0 10px;
-      line-height: 1.25;
-    }
-
-    .super-btn {
-      width: 100%;
-      background: linear-gradient(90deg, var(--red-wina), #b91c2c 60%, var(--gold-wina));
-      border: 1px solid rgba(255, 212, 59, 0.65);
-      border-radius: 13px;
-      padding: 13px 14px;
-      color: #fff;
-      cursor: pointer;
+    .wina-super-body {
+      padding: 10px 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-weight: 900;
+      gap: 10px;
     }
 
-    .super-btn.selected {
-      outline: 3px solid var(--gold-bright);
+    .wina-super-label {
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.25;
+      flex: 1;
     }
 
-    .super-odd {
-      font-size: 22px;
+    .wina-super-odd-btn {
+      background: var(--wina-yellow);
+      color: #111;
+      border: none;
+      border-radius: 6px;
+      padding: 9px 14px;
+      font-size: 15px;
       font-weight: 950;
-      font-style: italic;
-      color: var(--gold-bright);
-      background: rgba(11, 11, 13, 0.78);
-      padding: 4px 10px;
-      border-radius: 9px;
+      cursor: pointer;
+      min-width: 74px;
+      text-align: center;
     }
 
-    .admin-super-box {
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px dashed rgba(245, 184, 0, 0.4);
+    .wina-super-odd-btn.selected {
+      outline: 3px solid #fff;
+    }
+
+    .wina-admin-panel {
+      background: #141419;
+      border-top: 1px dashed var(--border-wina);
+      padding: 10px 12px;
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
 
-    .admin-super-box input {
-      width: 100%;
-      background: var(--bg-base);
-      color: #fff;
-      border: 1px solid rgba(245, 184, 0, 0.45);
-      border-radius: 10px;
-      padding: 9px 11px;
-      font-size: 14px;
-    }
-
-    .admin-super-actions {
+    .wina-admin-row {
       display: flex;
       gap: 8px;
       align-items: center;
     }
 
-    .admin-super-actions input {
-      width: 105px;
-      color: var(--gold-bright);
-      font-weight: 900;
+    .wina-markets-board {
+      background: var(--bg-bar);
+      border: 1px solid var(--border-wina);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .wina-board-header {
+      display: grid;
+      grid-template-columns: 1fr 74px 74px;
+      gap: 8px;
+      padding: 8px 12px;
+      background: #111115;
+      border-bottom: 1px solid var(--border-wina);
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--text-secondary);
       text-align: center;
     }
 
-    .btn-save-super {
-      flex: 1;
-      background: var(--gold-wina);
-      color: #0d0d10;
-      border: none;
-      border-radius: 10px;
+    .wina-board-header span:first-child {
+      text-align: left;
+    }
+
+    .wina-market-item {
+      border-bottom: 1px solid var(--border-wina);
+    }
+
+    .wina-market-item:last-child {
+      border-bottom: none;
+    }
+
+    .wina-market-main {
+      display: grid;
+      grid-template-columns: 1fr 74px 74px;
+      gap: 8px;
+      align-items: center;
       padding: 10px 12px;
-      font-weight: 900;
+      background: var(--bg-row);
+    }
+
+    .wina-market-name {
       font-size: 13px;
-      cursor: pointer;
-    }
-
-    .btn-clear-super {
-      background: var(--bg-pill);
-      color: #fca5a5;
-      border: 1px solid rgba(252, 165, 165, 0.3);
-      border-radius: 10px;
-      padding: 10px 12px;
       font-weight: 800;
-      font-size: 12px;
+      color: #fff;
+      line-height: 1.25;
+    }
+
+    .wina-odd-cell {
+      background: var(--bg-odd);
+      color: var(--wina-yellow);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 6px;
+      padding: 9px 6px;
+      font-size: 14px;
+      font-weight: 900;
+      text-align: center;
       cursor: pointer;
+      transition: background 0.12s ease, transform 0.08s ease;
     }
 
-    .market-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 12px;
+    .wina-odd-cell:active {
+      transform: scale(0.97);
     }
 
-    .market-top {
+    .wina-odd-cell.selected {
+      background: var(--wina-red);
+      color: #fff;
+      border-color: var(--wina-yellow);
+    }
+
+    .wina-market-edit {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 8px 12px 10px;
+      background: #15151b;
+      border-top: 1px dashed var(--border-wina);
+    }
+
+    .wina-edit-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .wina-edit-label input {
+      width: 68px;
+      background: var(--bg-wina);
+      color: var(--wina-yellow);
+      border: 1px solid var(--border-wina);
+      border-radius: 5px;
+      padding: 4px 6px;
+      font-size: 13px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .wina-ticket {
+      background: var(--bg-bar);
+      border: 1px solid var(--border-wina);
+      border-top: 3px solid var(--wina-red);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .wina-ticket-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
       margin-bottom: 10px;
-    }
-
-    .market-title {
-      font-size: 16px;
-      font-weight: 850;
-      margin: 0;
-    }
-
-    .market-tag {
-      font-size: 10px;
-      font-weight: 800;
-      text-transform: uppercase;
-      color: var(--gold-wina);
-      background: rgba(245, 184, 0, 0.12);
-      padding: 4px 8px;
-      border-radius: 999px;
-    }
-
-    .odds-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .odd-btn {
-      background: var(--bg-pill);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 11px 10px;
-      color: #fff;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      transition: transform 0.1s ease, border-color 0.15s ease;
-    }
-
-    .odd-btn:active { transform: scale(0.98); }
-
-    .odd-btn.selected {
-      border-color: var(--gold-bright);
-      background: rgba(245, 184, 0, 0.16);
-      box-shadow: 0 0 0 1px rgba(245, 184, 0, 0.35);
-    }
-
-    .odd-pick-label { font-size: 14px; font-weight: 700; color: #e5e7eb; }
-    .odd-number { font-size: 17px; font-weight: 950; color: var(--gold-bright); }
-
-    .edit-odds-box {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px dashed rgba(245, 184, 0, 0.3);
-    }
-
-    .edit-field {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      background: var(--bg-surface);
-      padding: 7px 9px;
-      border-radius: 10px;
       font-size: 12px;
-      color: var(--text-muted);
     }
 
-    .edit-field input {
-      width: 68px;
-      background: var(--bg-base);
-      color: var(--gold-bright);
-      border: 1px solid rgba(245, 184, 0, 0.45);
-      border-radius: 8px;
-      padding: 5px 6px;
+    .wina-ticket-controls {
+      display: flex;
+      gap: 8px;
+    }
+
+    .wina-stake-input {
+      width: 110px;
+      background: var(--bg-wina);
+      color: #fff;
+      border: 1px solid var(--border-wina);
+      border-radius: 6px;
+      padding: 10px;
       font-size: 14px;
       font-weight: 900;
-      text-align: center;
     }
 
-    .ticket-card {
-      background: var(--bg-card);
-      border: 1px solid rgba(225, 29, 46, 0.35);
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 14px;
-    }
-
-    .ticket-row {
-      display: flex;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .ticket-row input {
-      width: 115px;
-      background: var(--bg-surface);
-      color: #fff;
-      border: 1px solid var(--border-subtle);
-      border-radius: 11px;
-      padding: 11px;
-      font-size: 15px;
-      font-weight: 800;
-    }
-
-    .btn-bet {
+    .btn-wina-place {
       flex: 1;
-      background: linear-gradient(180deg, var(--red-wina), var(--red-wina-dark));
+      background: var(--wina-red);
       color: #fff;
       border: none;
-      border-radius: 11px;
-      padding: 11px 14px;
-      font-size: 14px;
-      font-weight: 900;
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 950;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
       cursor: pointer;
     }
 
-    .btn-bet:active { transform: scale(0.98); }
-
-    .bets-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      padding: 14px;
+    .wina-bets-box {
+      background: var(--bg-bar);
+      border: 1px solid var(--border-wina);
+      border-radius: 8px;
+      padding: 12px;
     }
 
-    .bet-item {
+    .wina-bet-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border-subtle);
-      font-size: 13px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border-wina);
+      font-size: 12px;
     }
 
-    .bet-item:last-child { border-bottom: none; }
+    .wina-bet-row:last-child { border-bottom: none; }
 
-    .btn-win {
-      background: var(--green-ok);
+    .btn-wina-win {
+      background: var(--wina-green);
       color: #fff;
       border: none;
-      border-radius: 9px;
-      padding: 7px 11px;
-      font-size: 12px;
+      border-radius: 5px;
+      padding: 6px 10px;
+      font-size: 11px;
       font-weight: 800;
       cursor: pointer;
     }
 
-    .badge-won {
-      color: var(--gold-bright);
+    .badge-wina-won {
+      color: var(--wina-yellow);
       font-weight: 900;
-      font-size: 12px;
+      font-size: 11px;
     }
 
-    /* === WINAMALTA BIG WIN OVERLAY === */
     #winaWinOverlay {
       position: fixed;
       inset: 0;
@@ -582,8 +526,8 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background: radial-gradient(circle at center, rgba(225, 29, 46, 0.93) 0%, rgba(11, 11, 13, 0.97) 72%);
-      backdrop-filter: blur(8px);
+      background: radial-gradient(circle at center, rgba(227, 6, 19, 0.92) 0%, rgba(13, 13, 15, 0.97) 72%);
+      backdrop-filter: blur(7px);
       overflow: hidden;
     }
 
@@ -595,74 +539,68 @@
     .wina-win-card {
       position: relative;
       width: 100%;
-      max-width: 420px;
+      max-width: 410px;
       text-align: center;
-      padding: 28px 20px;
-      border-radius: 22px;
-      background: linear-gradient(165deg, #1b1b22 0%, #0d0d10 100%);
-      border: 2px solid var(--gold-wina);
-      box-shadow: 0 0 45px rgba(245, 184, 0, 0.35), 0 18px 50px rgba(0, 0, 0, 0.85);
-      animation: winaPopIn 0.35s cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
+      padding: 26px 20px;
+      border-radius: 16px;
+      background: #16161b;
+      border: 2px solid var(--wina-yellow);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.85);
+      animation: winaPopIn 0.32s cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
     }
 
     .wina-win-tag {
       display: inline-block;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 900;
-      letter-spacing: 1.8px;
+      letter-spacing: 1.4px;
       text-transform: uppercase;
-      color: #0d0d10;
-      background: var(--gold-wina);
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-      transform: skewX(-10deg);
+      color: #111;
+      background: var(--wina-yellow);
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 10px;
     }
 
     .wina-win-title {
-      font-size: clamp(42px, 13vw, 64px);
-      line-height: 0.95;
+      font-size: clamp(40px, 12vw, 58px);
+      line-height: 0.96;
       font-weight: 950;
       font-style: italic;
       text-transform: uppercase;
-      letter-spacing: -1.5px;
-      color: #ffffff;
-      text-shadow: 0 3px 0 var(--red-wina-dark), 0 0 25px rgba(255, 45, 65, 0.75);
+      color: #fff;
       margin: 4px 0 10px;
     }
 
     .wina-win-amount {
-      font-size: clamp(34px, 10.5vw, 48px);
+      font-size: clamp(32px, 10vw, 46px);
       font-weight: 950;
-      color: var(--gold-bright);
-      text-shadow: 0 0 22px rgba(245, 184, 0, 0.55);
+      color: var(--wina-yellow);
       margin: 6px 0 14px;
     }
 
     .wina-win-banter {
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 700;
       line-height: 1.35;
       color: #f3f4f6;
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 14px;
-      padding: 12px 14px;
-      margin-bottom: 20px;
+      border-radius: 10px;
+      padding: 11px 13px;
+      margin-bottom: 18px;
     }
 
     .wina-win-btn {
       width: 100%;
       border: none;
-      border-radius: 14px;
-      padding: 14px 18px;
-      font-size: 15px;
-      font-weight: 900;
+      border-radius: 10px;
+      padding: 13px 16px;
+      font-size: 14px;
+      font-weight: 950;
       text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: #0d0d10;
-      background: linear-gradient(180deg, var(--gold-bright) 0%, var(--gold-wina) 100%);
-      box-shadow: 0 6px 20px rgba(245, 184, 0, 0.4);
+      color: #111;
+      background: var(--wina-yellow);
       cursor: pointer;
     }
 
@@ -671,7 +609,7 @@
       top: -20px;
       width: 10px;
       height: 18px;
-      border-radius: 3px;
+      border-radius: 2px;
       pointer-events: none;
       z-index: 10000;
       animation: winaFall linear forwards;
@@ -679,8 +617,8 @@
 
     @keyframes winaFadeIn { from { opacity: 0; } to { opacity: 1; } }
     @keyframes winaPopIn {
-      0% { transform: scale(0.65) rotate(-3deg); opacity: 0; }
-      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+      0% { transform: scale(0.7); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
     }
     @keyframes winaFall {
       0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
@@ -689,69 +627,75 @@
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">
-      <img src="IMG_2720.jpeg" alt="WINAMALTA" class="brand-icon" onerror="this.style.display='none'" />
-      <span class="brand-logo">WINAMALTA</span>
-      <span id="syncBadge" class="sync-badge">LOCAL</span>
+  <header class="wina-header">
+    <div class="wina-brand">
+      <img src="IMG_2720.jpeg" alt="WINAMALTA" class="wina-icon" onerror="this.style.display='none'" />
+      <span class="wina-wordmark">WINAMALTA</span>
+      <span id="syncBadge" class="wina-live-pill">LOCAL</span>
     </div>
-    <div class="wallet-box">
-      <div class="wallet-label">Tu saldo</div>
-      <div id="balanceDisplay" class="wallet-balance">1.000,00 €</div>
+    <div class="wina-right-header">
+      <div class="wina-wallet">
+        <div class="wina-wallet-sub">Saldo</div>
+        <div id="balanceDisplay" class="wina-wallet-val">1.000,00 €</div>
+      </div>
+      <button id="adminBtn" class="wina-admin-toggle" onclick="toggleAdmin()">Cuotas</button>
     </div>
   </header>
 
   <div id="superAlertBanner" role="status" aria-live="polite">
     <div class="super-alert-top">
-      <span class="super-alert-pill">¡NUEVA SUPERCUOTA LANZADA!</span>
-      <button type="button" class="super-alert-close" onclick="hideSuperAlert()" aria-label="Cerrar aviso">✕</button>
+      <span class="super-alert-tag">¡NUEVA SUPERCUOTA!</span>
+      <button type="button" class="super-alert-close" onclick="hideSuperAlert()" aria-label="Cerrar">✕</button>
     </div>
-    <div id="superAlertMsg" class="super-alert-msg"></div>
+    <div id="superAlertMsg" class="super-alert-body"></div>
   </div>
 
-  <main>
-    <div id="authSection" class="auth-card"></div>
+  <main class="wina-wrap">
+    <section id="authSection" class="wina-top-strip"></section>
 
-    <div class="top-controls">
-      <input id="playerNameInput" type="text" placeholder="Tu nombre (ej. Borja)" />
-      <button id="adminBtn" class="btn-admin" onclick="toggleAdmin()">Cambiar cuotas</button>
+    <div class="wina-top-strip" style="padding:8px 10px;">
+      <input id="playerNameInput" class="wina-input" type="text" placeholder="Tu nombre (ej. Borja)" />
     </div>
 
-    <div id="superQuotaContainer"></div>
-    <div id="marketsContainer"></div>
+    <section id="superQuotaContainer"></section>
 
-    <div class="ticket-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <strong style="font-size:15px;">Tu apuesta</strong>
-        <span id="selectedPickText" style="font-size:12px;color:var(--gold-bright);font-weight:700;">Toca una cuota arriba</span>
+    <section class="wina-markets-board">
+      <div class="wina-board-header">
+        <span>Mercados</span>
+        <span>Sí</span>
+        <span>No</span>
       </div>
-      <div class="ticket-row">
-        <input id="stakeInput" type="number" min="1" step="1" value="20" />
-        <button class="btn-bet" onclick="placeBet()">Meter apuesta</button>
-      </div>
-    </div>
+      <div id="marketsContainer"></div>
+    </section>
 
-    <div class="bets-card">
-      <strong style="font-size:15px;display:block;margin-bottom:6px;">Apuestas y cobros</strong>
+    <section class="wina-ticket">
+      <div class="wina-ticket-top">
+        <strong>Cupón</strong>
+        <span id="selectedPickText" style="color:var(--wina-yellow);font-weight:800;">Selecciona una cuota</span>
+      </div>
+      <div class="wina-ticket-controls">
+        <input id="stakeInput" class="wina-stake-input" type="number" min="1" step="1" value="20" />
+        <button class="btn-wina-place" onclick="placeBet()">Apostar</button>
+      </div>
+    </section>
+
+    <section class="wina-bets-box">
+      <strong style="font-size:13px;text-transform:uppercase;display:block;margin-bottom:4px;">Mis apuestas / Grupo</strong>
       <div id="betsContainer"></div>
-    </div>
+    </section>
   </main>
 
   <div id="winaWinOverlay" role="dialog" aria-modal="true">
     <div class="wina-win-card">
-      <div class="wina-win-tag">WINAMALTA • PAGO VALIDADO</div>
+      <div class="wina-win-tag">WINAMALTA • APUESTA GANADA</div>
       <div class="wina-win-title">¡HAS GANADO!</div>
       <div id="winaWinAmount" class="wina-win-amount">+0,00 €</div>
       <div id="winaWinBanter" class="wina-win-banter"></div>
-      <button type="button" class="wina-win-btn" onclick="cerrarCelebracionWina()">
-        Cobrar y vacilar al grupo
-      </button>
+      <button type="button" class="wina-win-btn" onclick="cerrarCelebracionWina()">Continuar</button>
     </div>
   </div>
 
   <script>
-    // Pega aquí tu URL de Firebase Realtime Database para sincronizar a los 10 en vivo:
-    // Ejemplo: "https://winamalta-xxxx-default-rtdb.europe-west1.firebasedatabase.app"
     const FIREBASE_DB_URL = "";
     const ADMIN_PIN = "1234";
 
@@ -777,12 +721,7 @@
 
     function getDefaultState() {
       return {
-        superQuota: {
-          active: false,
-          label: "",
-          odd: 7.50,
-          alertId: ""
-        },
+        superQuota: { active: false, label: "", odd: 7.50, alertId: "" },
         markets: INITIAL_MARKETS.map((m) => ({ ...m })),
         bets: [],
         users: {}
@@ -812,7 +751,7 @@
 
     function loadState() {
       try {
-        const raw = localStorage.getItem("wina_state_v6");
+        const raw = localStorage.getItem("wina_state_v7");
         if (!raw) return getDefaultState();
         const parsed = JSON.parse(raw);
         if (!Array.isArray(parsed.markets) || !parsed.markets.length) return getDefaultState();
@@ -832,7 +771,7 @@
         state.users[currentEmail].balance = balance;
         state.users[currentEmail].name = playerName;
       }
-      localStorage.setItem("wina_state_v6", JSON.stringify(state));
+      localStorage.setItem("wina_state_v7", JSON.stringify(state));
       localStorage.setItem("wina_balance", String(balance));
     }
 
@@ -928,7 +867,7 @@
       saveLocal();
       if (!FIREBASE_DB_URL) return;
       const base = FIREBASE_DB_URL.replace(/\/+$/, "");
-      await fetch(`${base}/winamalta_v6.json`, {
+      await fetch(`${base}/winamalta_v7.json`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(state)
@@ -942,7 +881,7 @@
         return;
       }
       const base = FIREBASE_DB_URL.replace(/\/+$/, "");
-      const url = `${base}/winamalta_v6.json`;
+      const url = `${base}/winamalta_v7.json`;
 
       const pull = async () => {
         try {
@@ -982,7 +921,7 @@
 
     function toggleAdmin() {
       if (!adminMode) {
-        const pin = prompt("PIN para cambiar cuotas:");
+        const pin = prompt("PIN para editar cuotas y supercuota:");
         if (pin !== ADMIN_PIN) {
           alert("PIN incorrecto.");
           return;
@@ -992,7 +931,7 @@
         adminMode = false;
       }
       const btn = document.getElementById("adminBtn");
-      btn.textContent = adminMode ? "Listo (Salir)" : "Cambiar cuotas";
+      btn.textContent = adminMode ? "Listo" : "Cuotas";
       btn.classList.toggle("active", adminMode);
       renderSuperQuota();
       renderMarkets();
@@ -1005,7 +944,7 @@
       const odd = parseFloat(String(oddEl ? oddEl.value : "").replace(",", "."));
 
       if (!label) {
-        alert("Escribe qué es la Gran Supercuota.");
+        alert("Escribe el texto de la Gran Supercuota.");
         return;
       }
       if (!Number.isFinite(odd) || odd < 1.01) {
@@ -1037,7 +976,7 @@
       state.superQuota = { active: false, label: "", odd: 7.50, alertId: "" };
       if (selectedPick && selectedPick.marketId === "superquota") {
         selectedPick = null;
-        document.getElementById("selectedPickText").textContent = "Toca una cuota arriba";
+        document.getElementById("selectedPickText").textContent = "Selecciona una cuota";
       }
       renderAll();
       await pushCloud();
@@ -1082,16 +1021,16 @@
 
     async function placeBet() {
       if (!selectedPick) {
-        alert("Primero toca una cuota para elegir.");
+        alert("Selecciona primero una cuota.");
         return;
       }
       const stake = Number(document.getElementById("stakeInput").value);
       if (!Number.isFinite(stake) || stake <= 0) {
-        alert("Pon una cantidad mayor que 0.");
+        alert("Introduce un importe válido.");
         return;
       }
       if (stake > balance) {
-        alert("No tienes suficiente saldo.");
+        alert("Saldo insuficiente.");
         return;
       }
 
@@ -1106,8 +1045,8 @@
       }
 
       const potentialWin = Number((stake * currentOdd).toFixed(2));
-
       balance = Number((balance - stake).toFixed(2));
+
       state.bets.unshift({
         id: "b_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
         player: playerName,
@@ -1177,28 +1116,26 @@
 
       if (currentEmail) {
         el.innerHTML = `
-          <div class="session-bar">
+          <div class="wina-session-row" style="margin-bottom:0;padding-bottom:0;border-bottom:none;">
             <div>
-              <div style="font-size:11px;color:var(--text-muted);">Cuenta activa (Face ID listo)</div>
+              <span style="color:var(--text-secondary);">Cuenta (Face ID):</span>
               <strong>${escapeHtml(currentEmail)}</strong>
             </div>
-            <button type="button" class="btn-auth-sec" onclick="logoutUser()">Salir</button>
+            <button type="button" class="btn-wina-dark" onclick="logoutUser()">Salir</button>
           </div>
         `;
         return;
       }
 
       el.innerHTML = `
-        <h2 class="auth-title">Cuenta con correo, contraseña y Face ID</h2>
-        <p class="auth-sub">Regístrate o entra y guarda la contraseña en tu iPhone para iniciar sesión con Face ID.</p>
         <form onsubmit="event.preventDefault(); handleAuthSubmit('login');">
-          <div class="auth-fields">
-            <input id="authEmailInput" type="email" autocomplete="username email" placeholder="correo@ejemplo.com" required />
-            <input id="authPassInput" type="password" autocomplete="current-password" placeholder="Contraseña" required />
+          <div class="wina-auth-grid">
+            <input id="authEmailInput" class="wina-input" type="email" autocomplete="username email" placeholder="Correo electrónico" required />
+            <input id="authPassInput" class="wina-input" type="password" autocomplete="current-password" placeholder="Contraseña" required />
           </div>
-          <div class="auth-actions">
-            <button type="submit" class="btn-auth-main">Entrar con Face ID</button>
-            <button type="button" class="btn-auth-sec" onclick="handleAuthSubmit('register')">Registrarse</button>
+          <div class="wina-auth-btns">
+            <button type="submit" class="btn-wina-yellow">Entrar (Face ID)</button>
+            <button type="button" class="btn-wina-dark" onclick="handleAuthSubmit('register')">Registrarse</button>
           </div>
         </form>
       `;
@@ -1215,31 +1152,26 @@
       }
 
       el.innerHTML = `
-        <div class="super-card">
-          <div class="super-header">
-            <span class="super-badge">GRAN SUPERCUOTA</span>
-            <span style="font-size:11px;font-weight:800;color:var(--gold-bright);">
-              ${sq.active ? "ACTIVA AHORA" : "APAGADA"}
-            </span>
+        <div class="wina-super-box">
+          <div class="wina-super-head">
+            <span>Gran Supercuota</span>
+            <span style="color:var(--wina-yellow);">${sq.active ? "ACTIVA" : "INACTIVA"}</span>
           </div>
           ${sq.active ? `
-            <p class="super-title">${escapeHtml(sq.label)}</p>
-            <button type="button" class="super-btn ${isSel ? "selected" : ""}" onclick="chooseSuperPick()">
-              <span>APOSTAR A LA SUPERCUOTA</span>
-              <span class="super-odd">${Number(sq.odd).toFixed(2)}</span>
-            </button>
-          ` : `
-            <p class="super-title" style="color:var(--text-muted);font-size:14px;">
-              Ahora mismo no hay ninguna supercuota lanzada al grupo.
-            </p>
-          `}
+            <div class="wina-super-body">
+              <div class="wina-super-label">${escapeHtml(sq.label)}</div>
+              <button type="button" class="wina-super-odd-btn ${isSel ? "selected" : ""}" onclick="chooseSuperPick()">
+                ${Number(sq.odd).toFixed(2)}
+              </button>
+            </div>
+          ` : ""}
           ${adminMode ? `
-            <div class="admin-super-box">
-              <input id="superLabelInput" type="text" placeholder="Pon lo que quieras (ej. Gol de chilena)" value="${escapeAttr(sq.label)}" />
-              <div class="admin-super-actions">
-                <input id="superOddInput" type="number" step="0.1" min="1.01" value="${sq.odd}" />
-                <button type="button" class="btn-save-super" onclick="publishSuperQuota()">Lanzar a todos</button>
-                <button type="button" class="btn-clear-super" onclick="clearSuperQuota()">Quitar</button>
+            <div class="wina-admin-panel">
+              <input id="superLabelInput" class="wina-input" type="text" placeholder="Texto de la supercuota (ej. Gol de chilena)" value="${escapeAttr(sq.label)}" />
+              <div class="wina-admin-row">
+                <input id="superOddInput" class="wina-input" style="width:92px;text-align:center;color:var(--wina-yellow);font-weight:900;" type="number" step="0.1" min="1.01" value="${sq.odd}" />
+                <button type="button" class="btn-wina-yellow" onclick="publishSuperQuota()">Lanzar</button>
+                <button type="button" class="btn-wina-dark" onclick="clearSuperQuota()">Quitar</button>
               </div>
             </div>
           ` : ""}
@@ -1253,29 +1185,24 @@
         const selYes = selectedPick && selectedPick.marketId === m.id && selectedPick.side === "yes";
         const selNo = selectedPick && selectedPick.marketId === m.id && selectedPick.side === "no";
         return `
-          <div class="market-card">
-            <div class="market-top">
-              <h2 class="market-title">${m.title}</h2>
-              <span class="market-tag">WINAMALTA</span>
-            </div>
-            <div class="odds-row">
-              <button type="button" class="odd-btn ${selYes ? "selected" : ""}" onclick="choosePick('${m.id}', 'yes')">
-                <span class="odd-pick-label">Sí</span>
-                <span class="odd-number">${Number(m.yesOdd).toFixed(2)}</span>
+          <div class="wina-market-item">
+            <div class="wina-market-main">
+              <div class="wina-market-name">${m.title}</div>
+              <button type="button" class="wina-odd-cell ${selYes ? "selected" : ""}" onclick="choosePick('${m.id}', 'yes')">
+                ${Number(m.yesOdd).toFixed(2)}
               </button>
-              <button type="button" class="odd-btn ${selNo ? "selected" : ""}" onclick="choosePick('${m.id}', 'no')">
-                <span class="odd-pick-label">No</span>
-                <span class="odd-number">${Number(m.noOdd).toFixed(2)}</span>
+              <button type="button" class="wina-odd-cell ${selNo ? "selected" : ""}" onclick="choosePick('${m.id}', 'no')">
+                ${Number(m.noOdd).toFixed(2)}
               </button>
             </div>
             ${adminMode ? `
-              <div class="edit-odds-box">
-                <label class="edit-field">
-                  <span>Cuota Sí</span>
+              <div class="wina-market-edit">
+                <label class="wina-edit-label">
+                  <span>Sí</span>
                   <input type="number" step="0.05" min="1.01" value="${m.yesOdd}" onchange="setOdd('${m.id}', 'yes', this.value)" />
                 </label>
-                <label class="edit-field">
-                  <span>Cuota No</span>
+                <label class="wina-edit-label">
+                  <span>No</span>
                   <input type="number" step="0.05" min="1.01" value="${m.noOdd}" onchange="setOdd('${m.id}', 'no', this.value)" />
                 </label>
               </div>
@@ -1288,19 +1215,19 @@
     function renderBets() {
       const el = document.getElementById("betsContainer");
       if (!state.bets.length) {
-        el.innerHTML = `<div style="color:var(--text-muted);font-size:13px;padding:6px 0;">Todavía no hay apuestas metidas.</div>`;
+        el.innerHTML = `<div style="color:var(--text-secondary);font-size:12px;padding:6px 0;">Sin apuestas registradas todavía.</div>`;
         return;
       }
       el.innerHTML = state.bets.map((b) => `
-        <div class="bet-item">
+        <div class="wina-bet-row">
           <div>
             <div><strong>${escapeHtml(b.player)}</strong> • ${escapeHtml(b.marketTitle)} (${b.pickLabel}) @ <strong>${Number(b.odd).toFixed(2)}</strong></div>
-            <div style="color:var(--text-muted);font-size:12px;">Mete ${fmtEur(b.stake)} → Gana ${fmtEur(b.potentialWin)}</div>
+            <div style="color:var(--text-secondary);font-size:11px;">Mete ${fmtEur(b.stake)} → Gana ${fmtEur(b.potentialWin)}</div>
           </div>
           <div>
             ${b.status === "won"
-              ? `<span class="badge-won">GANADA</span>`
-              : `<button type="button" class="btn-win" onclick="winBet('${b.id}')">Dar por ganada</button>`}
+              ? `<span class="badge-wina-won">GANADA</span>`
+              : `<button type="button" class="btn-wina-win" onclick="winBet('${b.id}')">Ganada</button>`}
           </div>
         </div>
       `).join("");
@@ -1333,7 +1260,7 @@
     }
 
     function lanzarDestellosWina(cantidad) {
-      const colores = ["#f5b800", "#ff2a3c", "#ffffff", "#ffd43b"];
+      const colores = ["#ffd000", "#e30613", "#ffffff", "#ffae00"];
       for (let i = 0; i < cantidad; i++) {
         const spark = document.createElement("span");
         spark.className = "wina-spark";
