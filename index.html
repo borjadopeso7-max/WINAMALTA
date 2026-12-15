@@ -6,2468 +6,566 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="WINAMALTA" />
-  <title>WINAMALTA • Sport &amp; Viaje</title>
+  <title>WINAMALTA • Cuotas en Vivo</title>
   <style>
     :root {
       --bg-base: #0b0b0d;
-      --bg-pure: #000000;
-      --bg-header: #0a0b0d;
-      --bg-surface: #121316;
-      --bg-card: #141518;
-      --bg-pill: #1c1e24;
-      --bg-pill-active: #2e323b;
-      --border-subtle: #23252c;
-      --red-wina: #e30613;
-      --red-wina-dark: #b8040f;
+      --bg-surface: #131318;
+      --bg-card: #191920;
+      --bg-pill: #22222b;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --text-main: #ffffff;
+      --text-muted: #9ca3af;
+      --red-wina: #e11d2e;
+      --red-wina-dark: #990f1b;
       --gold-wina: #f5b800;
-      --gold-text: #ffcc00;
-      --green-wina: #1ed760;
-      --orange-wina: #ff7a00;
-      --text-white: #ffffff;
-      --text-muted: #8e929f;
+      --gold-bright: #ffd43b;
+      --green-ok: #16a34a;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
-      background-color: var(--bg-base);
-      color: var(--text-white);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-      min-height: 100vh;
-      overflow-x: hidden;
-      line-height: 1.35;
-    }
-
-    /* =========================================================================
-       1. SPLASH SCREEN CON LOGO WINAMALTA Y RAYA HORIZONTAL EN LA W
-       ========================================================================= */
-    #splash-screen {
-      position: fixed;
-      inset: 0;
-      background: #000000;
-      z-index: 99999;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: opacity 0.45s ease, visibility 0.45s ease;
-    }
-    #splash-screen.hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-    .splash-logo {
-      display: flex;
-      align-items: center;
-      font-size: clamp(38px, 10vw, 56px);
-      font-weight: 900;
-      letter-spacing: -1.5px;
-      color: var(--red-wina);
-      text-transform: uppercase;
-      user-select: none;
-    }
-    .w-strike {
-      position: relative;
-      display: inline-block;
-    }
-    .w-strike::after {
-      content: "";
-      position: absolute;
-      left: -3px;
-      right: -3px;
-      top: 52%;
-      height: 0.13em;
-      background: var(--red-wina);
-      transform: translateY(-50%);
-    }
-
-    /* =========================================================================
-       TOAST NOTIFICATIONS
-       ========================================================================= */
-    #toast-box {
-      position: fixed;
-      top: 66px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 9990;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      width: calc(100% - 28px);
-      max-width: 420px;
-      pointer-events: none;
-    }
-    .toast-msg {
-      background: #1c1e24;
-      border: 1px solid #323642;
-      color: #fff;
-      padding: 11px 15px;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.85);
-      animation: toastDrop 0.2s ease-out;
-    }
-    .toast-msg.success { border-color: var(--green-wina); background: #0f2417; }
-    .toast-msg.error { border-color: var(--red-wina); background: #260d10; }
-    @keyframes toastDrop {
-      from { opacity: 0; transform: translateY(-10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* =========================================================================
-       2. AUTENTICACIÓN Y REGISTRO
-       ========================================================================= */
-    .auth-screen {
-      min-height: 100vh;
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg-base);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 20px 16px;
-    }
-    .auth-box {
-      width: 100%;
-      max-width: 430px;
-      background: #141518;
-      border: 1px solid #26282e;
-      border-radius: 20px;
-      padding: 26px 22px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.9);
-    }
-    .auth-brand {
-      text-align: center;
-      margin-bottom: 18px;
-    }
-    .auth-brand-title {
-      font-size: 32px;
-      font-weight: 900;
-      letter-spacing: -1px;
-      color: var(--red-wina);
-      display: inline-flex;
-      align-items: center;
-    }
-    .auth-pills {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      background: #0a0b0d;
-      padding: 4px;
-      border-radius: 99px;
-      border: 1px solid #23252c;
-      margin-bottom: 18px;
-    }
-    .auth-pill-btn {
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-size: 13px;
-      font-weight: 800;
-      padding: 9px 12px;
-      border-radius: 99px;
-      cursor: pointer;
-      transition: 0.15s;
-    }
-    .auth-pill-btn.active {
-      background: #2e323b;
-      color: #ffffff;
-    }
-    .field-group { margin-bottom: 13px; }
-    .field-label {
-      display: block;
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-    }
-    .field-input {
-      width: 100%;
-      background: #0a0b0d;
-      border: 1px solid #282b33;
-      color: #ffffff;
-      border-radius: 11px;
-      padding: 12px 14px;
-      font-size: 14px;
-      outline: none;
-      transition: border-color 0.15s;
-    }
-    .field-input:focus { border-color: var(--red-wina); }
-    .btn-wina-red {
-      width: 100%;
-      background: var(--red-wina);
-      color: #ffffff;
-      border: none;
-      border-radius: 99px;
-      padding: 13px;
-      font-size: 14px;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      cursor: pointer;
-      margin-top: 6px;
-    }
-    .btn-wina-red:active { transform: scale(0.98); }
-    .btn-wina-white {
-      width: 100%;
-      background: #ffffff;
-      color: #000000;
-      border: none;
-      border-radius: 99px;
-      padding: 13px 20px;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-      transition: 0.15s;
-    }
-    .btn-wina-white:active { transform: scale(0.98); }
-    .auth-err {
-      background: rgba(227, 6, 19, 0.15);
-      border: 1px solid var(--red-wina);
-      color: #ff8a90;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 9px 12px;
-      border-radius: 10px;
-      margin-bottom: 14px;
-    }
-    .quick-demo-box {
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px solid #23252c;
-    }
-    .quick-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 8px;
-    }
-    .quick-chip-user {
-      background: #1c1e24;
-      border: 1px solid #2c303a;
-      color: #e5e7eb;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 99px;
-      cursor: pointer;
-    }
-    .quick-chip-user:hover { border-color: var(--red-wina); color: #fff; }
-
-    /* =========================================================================
-       3. HEADER SUPERIOR FIJO ESTILO WINAMAX
-       ========================================================================= */
-    .app-shell {
-      max-width: 540px;
-      margin: 0 auto;
-      min-height: 100vh;
-      background: var(--bg-base);
-      position: relative;
-      padding-bottom: 105px;
-    }
-    @media (min-width: 900px) {
-      .app-shell {
-        max-width: 980px;
-        border-left: 1px solid #181a20;
-        border-right: 1px solid #181a20;
-      }
+      color: var(--text-main);
+      padding-bottom: 84px;
     }
 
-    .top-header {
+    header {
       position: sticky;
       top: 0;
-      z-index: 80;
-      background: #0a0b0d;
-      padding: 10px 14px;
+      z-index: 20;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      padding: 14px 16px;
+      background: rgba(11, 11, 13, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-subtle);
     }
-    .header-left {
+
+    .brand {
       display: flex;
       align-items: center;
       gap: 10px;
     }
-    .w-isotipo {
-      color: var(--red-wina);
-      font-size: 27px;
-      font-weight: 900;
-      line-height: 1;
-      cursor: pointer;
-      letter-spacing: -1px;
-    }
-    .mode-switcher {
-      display: flex;
-      align-items: center;
-      background: #1c1e24;
-      padding: 3px;
-      border-radius: 99px;
-    }
-    .mode-pill {
-      border: none;
-      background: transparent;
-      color: #8e929f;
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.4px;
-      padding: 6px 10px;
-      border-radius: 99px;
-      cursor: pointer;
-      text-transform: uppercase;
-      white-space: nowrap;
-      transition: 0.15s;
-    }
-    .mode-pill.active {
-      background: #2e323b;
-      color: #ffffff;
+
+    .brand-logo {
+      font-weight: 950;
+      font-style: italic;
+      font-size: 20px;
+      letter-spacing: -0.5px;
+      color: #fff;
+      background: linear-gradient(135deg, var(--red-wina), var(--red-wina-dark));
+      padding: 5px 10px;
+      border-radius: 8px;
+      transform: skewX(-8deg);
     }
 
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .balance-capsule {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      background: #1c1e24;
-      padding: 4px 10px 4px 5px;
-      border-radius: 99px;
-      cursor: pointer;
-    }
-    .plus-circle {
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: var(--gold-wina);
-      color: #000000;
-      font-weight: 900;
-      font-size: 15px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      line-height: 1;
-    }
-    .balance-text {
-      color: var(--gold-text);
-      font-size: 12px;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-    .profile-circle-btn {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background: #1c1e24;
-      border: 1px solid #323642;
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-
-    /* =========================================================================
-       4. BARRA DE CATEGORÍAS CON BURBUJAS CIRCULARES
-       ========================================================================= */
-    .cat-bubbles-bar {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px 12px;
-      overflow-x: auto;
-      background: #0a0b0d;
-      scrollbar-width: none;
-    }
-    .cat-bubbles-bar::-webkit-scrollbar { display: none; }
-
-    .cat-bubble {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      background: #1c1e24;
-      border: 1px solid transparent;
-      color: #d1d5db;
-      padding: 6px 12px 6px 7px;
-      border-radius: 99px;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-      transition: 0.15s;
-    }
-    .cat-bubble.active {
-      background: #2b2f3a;
-      border-color: rgba(255, 255, 255, 0.25);
-      color: #ffffff;
-    }
-    .cat-icon-circle {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: #121316;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 13px;
-    }
-    .cat-count {
-      font-size: 12px;
-      font-weight: 800;
-    }
-
-    /* =========================================================================
-       5. TARJETAS DE PARTIDOS / MERCADOS ESTILO WINAMAX
-       ========================================================================= */
-    .feed-container {
-      padding: 8px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .wina-match-card {
-      background: #121316;
-      border: 1px solid #22252d;
-      border-radius: 16px;
-      overflow: hidden;
-      position: relative;
-    }
-
-    .wina-card-top {
-      position: relative;
-      padding: 10px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: #16181d;
-      overflow: hidden;
-    }
-    .wina-card-geo {
-      position: absolute;
-      right: 36px;
-      top: -12px;
-      width: 140px;
-      height: 58px;
-      pointer-events: none;
-      opacity: 0.9;
-    }
-    .comp-label {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 12px;
-      font-weight: 700;
-      color: #e5e7eb;
-      z-index: 2;
-    }
-    .jersey-badge {
-      background: #1f222a;
-      border: 1px solid #323642;
-      color: #ffffff;
+    .sync-badge {
       font-size: 11px;
-      font-weight: 900;
-      padding: 3px 8px;
-      border-radius: 7px;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      z-index: 2;
-      cursor: pointer;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: var(--bg-pill);
+      color: var(--gold-wina);
+      border: 1px solid rgba(245, 184, 0, 0.25);
     }
 
-    .wina-hero-stage {
-      position: relative;
-      padding: 18px 12px 14px;
-      background: radial-gradient(circle at 50% 25%, rgba(227, 6, 19, 0.25), rgba(18, 19, 22, 0.96) 72%),
-                  linear-gradient(180deg, #1b1d24 0%, #0d0e11 100%);
-      cursor: pointer;
+    .wallet-box {
+      text-align: right;
     }
-    .hero-duel-row {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      text-align: center;
+
+    .wallet-label {
+      font-size: 10px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .wallet-balance {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--gold-wina);
+    }
+
+    main {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 14px 14px 24px;
+    }
+
+    .player-bar {
+      display: flex;
       gap: 8px;
       margin-bottom: 14px;
-    }
-    .team-col {
-      display: flex;
-      flex-direction: column;
       align-items: center;
-      gap: 6px;
-    }
-    .team-name {
-      font-size: 13px;
-      font-weight: 800;
-      color: #ffffff;
-    }
-    .match-time-center {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-    }
-    .time-pill {
-      font-size: 14px;
-      font-weight: 800;
-      color: #ffffff;
-      background: rgba(0, 0, 0, 0.55);
-      padding: 3px 9px;
-      border-radius: 6px;
-    }
-    .live-dot-tag {
-      font-size: 9px;
-      font-weight: 900;
-      color: #ffffff;
-      background: var(--red-wina);
-      padding: 2px 6px;
-      border-radius: 4px;
-      letter-spacing: 0.5px;
     }
 
-    .wina-odds-trio {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-    .odd-col-wrap {
-      display: flex;
-      flex-direction: column;
-      position: relative;
-    }
-    .hot-bet-tag {
-      position: absolute;
-      top: -9px;
-      right: 4px;
-      background: var(--red-wina);
-      color: #ffffff;
-      font-size: 9px;
-      font-weight: 900;
-      padding: 1px 5px;
-      border-radius: 4px;
-      z-index: 3;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.6);
-    }
-    .wina-white-odd-btn {
-      background: #ffffff;
-      color: #000000;
-      border: 2px solid transparent;
-      border-radius: 10px;
-      padding: 7px 6px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      min-height: 52px;
-      transition: transform 0.1s, border-color 0.15s, background 0.15s;
-    }
-    .wina-white-odd-btn:active { transform: scale(0.96); }
-    .wina-white-odd-btn.selected {
-      border-color: var(--gold-wina);
-      background: #fffbeb;
-      box-shadow: 0 0 0 2px var(--red-wina);
-    }
-    .wina-white-odd-btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-    .w-odd-name {
-      font-size: 11px;
-      font-weight: 700;
-      color: #111318;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 100%;
-      margin-bottom: 1px;
-    }
-    .w-odd-num {
-      font-size: 15px;
-      font-weight: 900;
-      color: var(--red-wina);
-      letter-spacing: -0.3px;
-    }
-
-    .pct-bar-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 5px;
-      margin-top: 5px;
-      padding: 0 2px;
-    }
-    .pct-text {
-      font-size: 10px;
-      font-weight: 700;
-      color: #9ca3af;
-    }
-    .pct-track {
+    .player-bar input, .player-bar select {
       flex: 1;
-      height: 3px;
-      background: #23262f;
-      border-radius: 99px;
-      overflow: hidden;
-    }
-    .pct-fill {
-      height: 100%;
-      border-radius: 99px;
+      background: var(--bg-surface);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 14px;
     }
 
-    .expanded-markets-panel {
-      background: #0d0e11;
-      border-top: 1px solid #22252d;
-      padding: 12px;
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
     }
-    .expanded-header {
+
+    .card-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--text-muted);
-      text-transform: uppercase;
-    }
-    .all-players-odds-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
       gap: 8px;
+      margin-bottom: 10px;
     }
-    .player-white-pill {
-      background: #ffffff;
-      color: #000000;
-      border: 2px solid transparent;
-      border-radius: 10px;
-      padding: 8px 10px;
+
+    .event-title {
+      font-weight: 800;
+      font-size: 16px;
+      margin: 0;
+    }
+
+    .odds-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .odd-btn {
+      background: var(--bg-pill);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 10px 8px;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+
+    .odd-btn:active { transform: scale(0.97); }
+    .odd-btn.selected {
+      border-color: var(--gold-wina);
+      background: rgba(245, 184, 0, 0.14);
+    }
+
+    .odd-name { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+    .odd-val { font-size: 17px; font-weight: 900; color: var(--gold-bright); }
+
+    .admin-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-subtle);
+    }
+
+    .admin-odd-item {
       display: flex;
       align-items: center;
-      justify-content: space-between;
       gap: 6px;
+      background: var(--bg-surface);
+      padding: 6px 8px;
+      border-radius: 10px;
+      font-size: 12px;
+    }
+
+    .admin-odd-item input {
+      width: 64px;
+      background: var(--bg-base);
+      color: var(--gold-bright);
+      border: 1px solid rgba(245, 184, 0, 0.35);
+      border-radius: 7px;
+      padding: 4px 6px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, var(--red-wina), var(--red-wina-dark));
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-weight: 800;
+      font-size: 14px;
       cursor: pointer;
-      text-align: left;
+      width: 100%;
+      margin-top: 10px;
     }
-    .player-white-pill.selected {
-      border-color: var(--gold-wina);
-      box-shadow: 0 0 0 2px var(--red-wina);
+
+    .btn-small {
+      background: var(--bg-pill);
+      color: #fff;
+      border: 1px solid var(--border-subtle);
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
     }
-    .player-white-pill.winner {
-      background: #d1fae5;
-      border-color: #10b981;
-    }
-    .player-white-pill:disabled { opacity: 0.45; cursor: not-allowed; }
-    .p-pill-label {
+
+    .btn-win {
+      background: var(--green-ok);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 10px;
       font-size: 12px;
       font-weight: 800;
-      color: #111318;
-      line-height: 1.2;
-    }
-    .p-pill-sub {
-      display: block;
-      font-size: 9px;
-      font-weight: 600;
-      color: #4b5563;
-    }
-    .p-pill-odd {
-      font-size: 14px;
-      font-weight: 900;
-      color: var(--red-wina);
-      flex-shrink: 0;
-    }
-
-    .expand-toggle-bar {
-      width: 100%;
-      background: #16181d;
-      border: none;
-      border-top: 1px solid #22252d;
-      color: #d1d5db;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 8px;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
     }
 
-    /* =========================================================================
-       6. PESTAÑA DE MIS APUESTAS ESTILO WINAMAX
-       ========================================================================= */
-    .mybets-subtabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      background: #0a0b0d;
-      border-bottom: 1px solid #1d1f26;
-    }
-    .subtab-btn {
-      background: transparent;
-      border: none;
-      border-bottom: 2px solid transparent;
-      color: var(--text-muted);
-      font-size: 13px;
-      font-weight: 700;
-      padding: 13px 8px;
-      cursor: pointer;
-      transition: 0.15s;
-    }
-    .subtab-btn.active {
-      color: #ffffff;
-      border-bottom-color: #ffffff;
-    }
-    .empty-duffel-state {
+    .bet-item {
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 64px 24px 40px;
-    }
-    .empty-duffel-title {
-      font-size: 18px;
-      font-weight: 800;
-      color: #ffffff;
-      margin-top: 18px;
-    }
-    .empty-duffel-sub {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-top: 6px;
-      margin-bottom: 26px;
-    }
-
-    /* =========================================================================
-       7. BARRA DE NAVEGACIÓN INFERIOR FLOTANTE TIPO CÁPSULA
-       ========================================================================= */
-    .floating-bottom-dock {
-      position: fixed;
-      bottom: 14px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: calc(100% - 24px);
-      max-width: 440px;
-      height: 58px;
-      background: rgba(24, 25, 30, 0.96);
-      backdrop-filter: blur(14px);
-      border: 1px solid #2b2e38;
-      border-radius: 99px;
-      display: flex;
-      align-items: center;
-      justify-content: space-around;
-      padding: 0 8px;
-      z-index: 90;
-      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.9);
-    }
-    .dock-item {
-      position: relative;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: none;
-      background: transparent;
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: background 0.15s;
-    }
-    .dock-item.active {
-      background: #2e323b;
-    }
-    .dock-badge-red {
-      position: absolute;
-      top: 4px;
-      right: 2px;
-      background: var(--red-wina);
-      color: #ffffff;
-      font-size: 9px;
-      font-weight: 900;
-      min-width: 17px;
-      height: 17px;
-      padding: 0 4px;
-      border-radius: 99px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    /* =========================================================================
-       8. BARRA FLOTANTE DE BOLETO Y MODAL BETSLIP
-       ========================================================================= */
-    .slip-floating-bar {
-      position: fixed;
-      bottom: 80px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: calc(100% - 28px);
-      max-width: 430px;
-      background: var(--red-wina);
-      color: #ffffff;
-      border-radius: 99px;
-      padding: 11px 18px;
-      display: flex;
-      align-items: center;
       justify-content: space-between;
-      font-weight: 900;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border-subtle);
       font-size: 13px;
-      box-shadow: 0 10px 28px rgba(227, 6, 19, 0.45);
-      z-index: 88;
-      cursor: pointer;
-      border: 1px solid rgba(255,255,255,0.25);
     }
 
-    .modal-backdrop {
+    .bet-item:last-child { border-bottom: none; }
+
+    /* === WINAMALTA BIG WIN OVERLAY === */
+    #winaWinOverlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.85);
-      backdrop-filter: blur(6px);
-      z-index: 200;
-      display: flex;
-      align-items: flex-end;
+      z-index: 9999;
+      display: none;
+      align-items: center;
       justify-content: center;
-    }
-    @media (min-width: 640px) {
-      .modal-backdrop { align-items: center; padding: 16px; }
-    }
-    .modal-sheet {
-      width: 100%;
-      max-width: 460px;
-      max-height: 90vh;
-      overflow-y: auto;
-      background: #141518;
-      border: 1px solid #2b2e38;
-      border-top-left-radius: 22px;
-      border-top-right-radius: 22px;
-      padding: 18px 16px 24px;
-    }
-    @media (min-width: 640px) {
-      .modal-sheet { border-radius: 22px; }
+      padding: 20px;
+      background: radial-gradient(circle at center, rgba(225, 29, 46, 0.92) 0%, rgba(11, 11, 13, 0.97) 72%);
+      backdrop-filter: blur(8px);
+      overflow: hidden;
     }
 
-    .slip-selection-card {
-      background: #0a0b0d;
-      border: 1px solid #23252c;
-      border-radius: 12px;
-      padding: 10px 12px;
-      margin-bottom: 8px;
+    #winaWinOverlay.active {
+      display: flex;
+      animation: winaFadeIn 0.22s ease-out forwards;
     }
-    .quick-stake-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
-      margin-top: 8px;
+
+    .wina-win-card {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+      padding: 28px 20px;
+      border-radius: 22px;
+      background: linear-gradient(165deg, #1b1b22 0%, #0d0d10 100%);
+      border: 2px solid var(--gold-wina);
+      box-shadow: 0 0 45px rgba(245, 184, 0, 0.35), 0 18px 50px rgba(0, 0, 0, 0.85);
+      animation: winaPopIn 0.35s cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
     }
-    .q-stake-btn {
-      background: #1c1e24;
-      border: 1px solid #2c303a;
-      color: #ffffff;
+
+    .wina-win-tag {
+      display: inline-block;
       font-size: 11px;
-      font-weight: 800;
-      padding: 6px 2px;
-      border-radius: 8px;
+      font-weight: 900;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: #0d0d10;
+      background: var(--gold-wina);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      transform: skewX(-10deg);
+    }
+
+    .wina-win-title {
+      font-size: clamp(42px, 13vw, 64px);
+      line-height: 0.95;
+      font-weight: 950;
+      font-style: italic;
+      text-transform: uppercase;
+      letter-spacing: -1.5px;
+      color: #ffffff;
+      text-shadow: 0 3px 0 var(--red-wina-dark), 0 0 25px rgba(255, 45, 65, 0.75);
+      margin: 4px 0 10px;
+    }
+
+    .wina-win-amount {
+      font-size: clamp(32px, 10vw, 46px);
+      font-weight: 900;
+      color: var(--gold-bright);
+      text-shadow: 0 0 22px rgba(245, 184, 0, 0.55);
+      margin: 6px 0 14px;
+    }
+
+    .wina-win-banter {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: #f3f4f6;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 20px;
+    }
+
+    .wina-win-btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-size: 15px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #0d0d10;
+      background: linear-gradient(180deg, var(--gold-bright) 0%, var(--gold-wina) 100%);
+      box-shadow: 0 6px 20px rgba(245, 184, 0, 0.4);
       cursor: pointer;
     }
-    .q-stake-btn:hover { border-color: var(--gold-wina); color: var(--gold-text); }
 
-    .clean-card {
-      background: #121316;
-      border: 1px solid #22252d;
-      border-radius: 16px;
-      padding: 16px;
-      margin: 10px 12px;
+    .wina-spark {
+      position: fixed;
+      top: -20px;
+      width: 10px;
+      height: 18px;
+      border-radius: 3px;
+      pointer-events: none;
+      z-index: 10000;
+      animation: winaFall linear forwards;
     }
-    .rank-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 11px 10px;
-      border-bottom: 1px solid #1e2028;
+
+    @keyframes winaFadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes winaPopIn {
+      0% { transform: scale(0.65) rotate(-3deg); opacity: 0; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
     }
-    .rank-row:last-child { border-bottom: none; }
+    @keyframes winaFall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(540deg); opacity: 0; }
+    }
   </style>
 </head>
 <body>
+  <header>
+    <div class="brand">
+      <span class="brand-logo">WINAMALTA</span>
+      <span id="syncBadge" class="sync-badge">LOCAL (SIN NUBE)</span>
+    </div>
+    <div class="wallet-box">
+      <div class="wallet-label">Tu saldo</div>
+      <div id="balanceDisplay" class="wallet-balance">1.000,00 €</div>
+    </div>
+  </header>
 
-  <!-- 1. SPLASH SCREEN CON LOGO WINAMALTA Y RAYA HORIZONTAL EN LA W -->
-  <div id="splash-screen">
-    <div class="splash-logo">
-      <span class="w-strike">W</span>INAMALTA
+  <main>
+    <div class="player-bar">
+      <input id="playerNameInput" type="text" placeholder="Tu nombre (ej. Borja)" />
+      <button class="btn-small" onclick="toggleAdmin()">
+        <span id="adminToggleLabel">Modo Casa: OFF</span>
+      </button>
+    </div>
+
+    <div id="eventsContainer"></div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2 class="event-title">Ticket rápido</h2>
+        <span id="selectedPickLabel" style="font-size:12px;color:var(--text-muted);">Elige una cuota</span>
+      </div>
+      <input id="stakeInput" type="number" min="1" step="1" value="25"
+        style="width:100%;padding:10px;border-radius:10px;background:var(--bg-surface);color:#fff;border:1px solid var(--border-subtle);font-size:15px;" />
+      <button class="btn-primary" onclick="placeBet()">Apostar ahora</button>
+    </div>
+
+    <div class="card">
+      <h2 class="event-title" style="margin-bottom:8px;">Apuestas del grupo</h2>
+      <div id="betsContainer"></div>
+    </div>
+  </main>
+
+  <div id="winaWinOverlay" role="dialog" aria-modal="true">
+    <div class="wina-win-card">
+      <div class="wina-win-tag">WINAMALTA • PAGO VALIDADO</div>
+      <div class="wina-win-title">¡HAS GANADO!</div>
+      <div id="winaWinAmount" class="wina-win-amount">+0,00 €</div>
+      <div id="winaWinBanter" class="wina-win-banter"></div>
+      <button type="button" class="wina-win-btn" onclick="cerrarCelebracionWina()">
+        Cobrar y vacilar al grupo
+      </button>
     </div>
   </div>
 
-  <!-- NOTIFICACIONES TOAST -->
-  <div id="toast-box"></div>
-
-  <!-- CONTENEDOR PRINCIPAL -->
-  <div id="root"></div>
-
   <script>
-    (function () {
-      const DB_KEY = 'winamalta_official_v5_db';
-      const SESSION_KEY = 'winamalta_official_v5_session';
+    // =========================================================================
+    // 1. CONFIGURACIÓN DE TIEMPO REAL (FIREBASE REALTIME DATABASE)
+    // Sustituye databaseURL por la URL de tu base de datos de Firebase cuando la crees.
+    // Ejemplo: "https://winamalta-xxxx-default-rtdb.europe-west1.firebasedatabase.app"
+    // =========================================================================
+    const FIREBASE_DB_URL = "";
+    const ADMIN_PIN = "1234"; // Cambia este PIN si quieres proteger el cambio de cuotas
 
-      // Los 10 colegas oficiales del viaje
-      const SQUAD = [
-        "Borja", "Jaime", "Iago", "Simón", "Luis",
-        "Antón", "Ramón", "Cacha", "Gonzalo", "Guille"
-      ];
+    const FRASES_GRACIA = [
+      "Hoy paga las rondas el banco de WINAMALTA. El resto a mirar.",
+      "Modo lectura maldini activado. Los del grupo ya están haciendo cuentas.",
+      "Esto ni el VAR te lo quita. Mete captura al grupo antes de que se enfríe.",
+      "A este paso en el viaje pides langosta hasta para desayunar.",
+      "Sufrimiento innecesario pero caja hecha. Clásico de la casa.",
+      "Que alguien avise a los demás que hoy se cobra con intereses."
+    ];
 
-      // Diccionario VAR Oficial
-      const VAR_DICTIONARY = [
-        { icon: "👀", title: "Remate fuera", desc: "Tontear con una tía (tirar la caña sin beso)." },
-        { icon: "🎯", title: "Remate a puerta", desc: "Comerse a una tía (beso / lío confirmado)." },
-        { icon: "⚽", title: "Gol", desc: "Hacer algo más que paparse a una tía (culminar la jugada)." },
-        { icon: "🥅", title: "Al palo", desc: "Casi se la come pero cobra o se raja en el último segundo." },
-        { icon: "🟨", title: "Tarjeta Amarilla", desc: "Aviso del segurata o liada leve en el garito." },
-        { icon: "🟥", title: "Tarjeta Roja", desc: "Expulsión del local o K.O. técnico antes de hora." }
-      ];
-
-      function fmtOdd(num) {
-        return Number(num).toFixed(2).replace('.', ',');
-      }
-
-      function fmtEur(num) {
-        return Number(num).toFixed(2).replace('.', ',') + ' €';
-      }
-
-      function buildInitialMarkets() {
-        return [
-          {
-            id: "mkt_remate_puerta_n1",
-            category: "futbol",
-            comp: "Malta Cup • Paceville Noche 1",
-            time: "02:30",
-            isLive: true,
-            isLocked: false,
-            status: "open",
-            winningOptionId: null,
-            leftName: "Jaime & Iago",
-            leftJersey: "blaugrana",
-            rightName: "Gonzalo & Borja",
-            rightJersey: "verdiblanca",
-            hotBadge: "+530 👤",
-            title: "🎯 Remate a Puerta (Comerse a una tía - Noche 1)",
-            subtitle: "En Malta se liga fácil • Cuotas calibradas según scouting oficial",
-            featuredIds: ["rp_jaime", "rp_gonzalo", "rp_borja"],
-            pcts: [64, 27, 9],
-            opciones: [
-              { id: "rp_jaime", label: "Jaime", tag: "Muy salido, va a por todas", odd: 1.25 },
-              { id: "rp_iago", label: "Iago", tag: "Va a por todas", odd: 1.35 },
-              { id: "rp_gonzalo", label: "Gonzalo", tag: "Tiene novia, pero cae fácil", odd: 1.75 },
-              { id: "rp_simon", label: "Simón", tag: "Buen ritmo en Paceville", odd: 2.10 },
-              { id: "rp_luis", label: "Luis", tag: "Busca hueco al espacio", odd: 2.20 },
-              { id: "rp_anton", label: "Antón", tag: "Peligrando en el área", odd: 2.40 },
-              { id: "rp_guille", label: "Guille", tag: "Se anima con dos copas", odd: 2.50 },
-              { id: "rp_ramon", label: "Ramón", tag: "Juego táctico", odd: 2.80 },
-              { id: "rp_cacha", label: "Cacha", tag: "Jodido que remate a puerta", odd: 4.50 },
-              { id: "rp_borja", label: "Borja", tag: "Tiene novia, cuota alta", odd: 8.50 }
-            ]
-          },
-          {
-            id: "mkt_gol_malta_viaje",
-            category: "futbol",
-            comp: "Champions Malta • Todo el Viaje",
-            time: "JORNADA 1-5",
-            isLive: false,
-            isLocked: false,
-            status: "open",
-            winningOptionId: null,
-            leftName: "Pichichis",
-            leftJersey: "roja",
-            rightName: "Tapados",
-            rightJersey: "blanca",
-            hotBadge: "+676 👤",
-            title: "⚽ Gol en Malta (Algo más que paparse a una tía)",
-            subtitle: "Culminar jugada completa durante la estancia en Malta",
-            featuredIds: ["gol_jaime", "gol_iago", "gol_cacha"],
-            pcts: [49, 42, 9],
-            opciones: [
-              { id: "gol_jaime", label: "Jaime", tag: "Máximo favorito al Gol", odd: 2.10 },
-              { id: "gol_iago", label: "Iago", tag: "Segundo espada letal", odd: 2.35 },
-              { id: "gol_gonzalo", label: "Gonzalo", tag: "Peligro constante", odd: 3.40 },
-              { id: "gol_simon", label: "Simón", tag: "Definición clínica", odd: 4.00 },
-              { id: "gol_luis", label: "Luis", tag: "Llega desde segunda línea", odd: 4.20 },
-              { id: "gol_anton", label: "Antón", tag: "Buena pegada", odd: 4.50 },
-              { id: "gol_guille", label: "Guille", tag: "Sorpresa nocturna", odd: 4.80 },
-              { id: "gol_ramon", label: "Ramón", tag: "Remate lejano", odd: 5.50 },
-              { id: "gol_cacha", label: "Cacha", tag: "Milagro en St. Julian's", odd: 11.00 },
-              { id: "gol_borja", label: "Borja", tag: "Casi imposible", odd: 18.00 }
-            ]
-          },
-          {
-            id: "mkt_especiales_iago",
-            category: "salseo",
-            comp: "Especiales Scouting • Iago",
-            time: "EN VIVO",
-            isLive: true,
-            isLocked: false,
-            status: "open",
-            winningOptionId: null,
-            leftName: "Iago",
-            leftJersey: "blaugrana",
-            rightName: "Objetivo Malta",
-            rightJersey: "roja",
-            hotBadge: "+312 👤",
-            title: "🔥 Especiales Iago (Mercados Exclusivos)",
-            subtitle: "Apuestas diseñadas a medida según sus gustos declarados",
-            featuredIds: ["iago_panchita", "iago_gordita", "iago_doblete"],
-            pcts: [44, 38, 18],
-            opciones: [
-              { id: "iago_panchita", label: "Iago se come una panchita", tag: "Objetivo prioritario", odd: 1.85 },
-              { id: "iago_gordita", label: "Iago se come una gordita", tag: "Especial de la casa", odd: 1.95 },
-              { id: "iago_doblete", label: "Iago doblete (panchita + gordita)", tag: "Combinada de oro", odd: 3.60 },
-              { id: "iago_remate_fuera", label: "Iago remate fuera (tonteo)", tag: "Calentamiento seguro", odd: 1.15 }
-            ]
-          },
-          {
-            id: "mkt_fidelidad_salseo",
-            category: "fidelidad",
-            comp: "VAR & Disciplina • Vestuario",
-            time: "23:59",
-            isLive: false,
-            isLocked: false,
-            status: "open",
-            winningOptionId: null,
-            leftName: "Fieles",
-            leftJersey: "blanca",
-            rightName: "Tentación",
-            rightJersey: "verdiblanca",
-            hotBadge: "+198 👤",
-            title: "🃏 Mercado Fidelidad, Pichichi & Sequía",
-            subtitle: "Apuestas especiales de honor y resistencia en el viaje",
-            featuredIds: ["fid_gonzalo", "fid_borja", "fid_jaime_pichichi"],
-            pcts: [35, 48, 17],
-            opciones: [
-              { id: "fid_gonzalo", label: "Gonzalo cae en la tentación", tag: "Remate a puerta en el viaje", odd: 1.75 },
-              { id: "fid_borja", label: "Borja aguanta fiel todo el viaje", tag: "0 remates a puerta", odd: 1.10 },
-              { id: "fid_jaime_pichichi", label: "Jaime Pichichi de remates a puerta", tag: "Líder del torneo", odd: 1.90 },
-              { id: "fid_cacha_gol", label: "Cacha rompe la sequía y marca Gol", tag: "Épica histórica", odd: 11.00 }
-            ]
-          }
-        ];
-      }
-
-      function buildInitialPlayers() {
-        const players = {};
-        SQUAD.forEach(name => {
-          const id = 'u_' + name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-          players[id] = {
-            id,
-            name,
-            isSquad: true,
-            claimed: false,
-            email: null,
-            password: null,
-            balance: 1000.00
-          };
-        });
-        return players;
-      }
-
-      let state = {
-        players: buildInitialPlayers(),
-        markets: buildInitialMarkets(),
-        bets: [],
-        currentUserId: null,
-        authTab: 'register',
-        authError: '',
-        regPlayerId: 'u_borja',
-        regCustomName: '',
-        regEmail: '',
-        regPass: '',
-        loginEmail: '',
-        loginPass: '',
-        topMode: 'sport',
-        dockTab: 'home',
-        catFilter: 'all',
-        searchQuery: '',
-        myBetsSubTab: 'pending',
-        expandedMarkets: { mkt_remate_puerta_n1: true },
-        slip: [],
-        slipMode: 'simple',
-        combiStake: '20',
-        simpleStakes: {},
-        slipModalOpen: false,
-        profileModalOpen: false,
-        adminUnlocked: false,
-        editingOdd: null,
-        draftMarket: {
-          comp: 'Malta Cup • Noche 2',
-          category: 'futbol',
-          title: '',
-          subtitle: '',
-          isLive: true,
-          opciones: [
-            { label: '', tag: 'Cuota especial', odd: '2.00' },
-            { label: '', tag: 'Cuota especial', odd: '2.50' }
+    const DEFAULT_STATE = {
+      events: [
+        {
+          id: "ev1",
+          title: "Próximo reto del grupo • Resultado",
+          options: [
+            { id: "o1", label: "Opción A", odd: 1.85 },
+            { id: "o2", label: "Empate / X", odd: 3.20 },
+            { id: "o3", label: "Opción B", odd: 2.10 }
           ]
         }
-      };
+      ],
+      bets: []
+    };
 
-      function loadDB() {
-        try {
-          const raw = localStorage.getItem(DB_KEY);
-          if (raw) {
-            const data = JSON.parse(raw);
-            if (data.players) state.players = data.players;
-            if (Array.isArray(data.markets) && data.markets.length) state.markets = data.markets;
-            if (Array.isArray(data.bets)) state.bets = data.bets;
-          }
-          const sess = localStorage.getItem(SESSION_KEY);
-          if (sess && state.players[sess]) {
-            state.currentUserId = sess;
-          }
-        } catch (e) {}
+    let state = loadLocalState();
+    let userBalance = Number(localStorage.getItem("wina_balance") || 1000);
+    let playerName = localStorage.getItem("wina_player") || "Jugador";
+    let adminMode = false;
+    let selectedSelection = null;
+    let winaAutoCloseTimer = null;
 
-        const firstFree = Object.values(state.players).find(p => p.isSquad && !p.claimed);
-        state.regPlayerId = firstFree ? firstFree.id : 'custom';
+    document.getElementById("playerNameInput").value = playerName;
+    document.getElementById("playerNameInput").addEventListener("input", (e) => {
+      playerName = e.target.value.trim() || "Jugador";
+      localStorage.setItem("wina_player", playerName);
+    });
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem("wina_shared_state");
+        return raw ? JSON.parse(raw) : structuredClone(DEFAULT_STATE);
+      } catch {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveLocalState() {
+      localStorage.setItem("wina_shared_state", JSON.stringify(state));
+      localStorage.setItem("wina_balance", String(userBalance));
+    }
+
+    // Sincronización en tiempo real vía Firebase REST / EventSource (sin librerías extra)
+    function initRealtimeSync() {
+      const badge = document.getElementById("syncBadge");
+      if (!FIREBASE_DB_URL) {
+        badge.textContent = "MODO LOCAL";
+        return;
       }
 
-      function saveDB() {
+      const cleanUrl = FIREBASE_DB_URL.replace(/\/+$/, "");
+      const streamUrl = `${cleanUrl}/winamalta.json`;
+
+      const fetchLatest = async () => {
         try {
-          localStorage.setItem(DB_KEY, JSON.stringify({
-            players: state.players,
-            markets: state.markets,
-            bets: state.bets
-          }));
-          if (state.currentUserId) {
-            localStorage.setItem(SESSION_KEY, state.currentUserId);
+          const res = await fetch(streamUrl, { cache: "no-store" });
+          if (!res.ok) return;
+          const data = await res.json();
+          if (data && data.events) {
+            state = { events: data.events, bets: data.bets || [] };
+            saveLocalState();
+            renderAll();
+            badge.textContent = "EN VIVO ●";
+          }
+        } catch {
+          badge.textContent = "RECONECTANDO...";
+        }
+      };
+
+      fetchLatest();
+
+      const es = new EventSource(streamUrl);
+      es.addEventListener("put", (ev) => {
+        try {
+          const payload = JSON.parse(ev.data);
+          if (payload.path === "/" && payload.data && payload.data.events) {
+            state = { events: payload.data.events, bets: payload.data.bets || [] };
+            saveLocalState();
+            renderAll();
+            badge.textContent = "EN VIVO ●";
           } else {
-            localStorage.removeItem(SESSION_KEY);
+            fetchLatest();
           }
-        } catch (e) {}
-      }
-
-      function esc(str) {
-        if (str == null) return '';
-        return String(str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;');
-      }
-
-      function toast(msg, type = 'info') {
-        const box = document.getElementById('toast-box');
-        if (!box) return;
-        const el = document.createElement('div');
-        el.className = `toast-msg ${type}`;
-        const icon = type === 'success' ? '✅' : type === 'error' ? '⚠️' : '🔥';
-        el.innerHTML = `<span>${icon}</span><span>${esc(msg)}</span>`;
-        box.appendChild(el);
-        setTimeout(() => {
-          el.style.opacity = '0';
-          el.style.transition = 'opacity 0.2s';
-          setTimeout(() => el.remove(), 220);
-        }, 3000);
-      }
-
-      function svgJersey(style) {
-        if (style === 'blaugrana') {
-          return `<svg width="34" height="36" viewBox="0 0 36 38" fill="none">
-            <path d="M9 4L2 9L5 15L9 13V34H27V13L31 15L34 9L27 4H22C21 7 15 7 14 4H9Z" fill="#004D98" stroke="#1e293b" stroke-width="1"/>
-            <rect x="13" y="6" width="4" height="28" fill="#A50044"/>
-            <rect x="20" y="6" width="4" height="28" fill="#A50044"/>
-            <path d="M2 9L5 15L9 13V8L9 4L2 9Z" fill="#A50044"/>
-            <path d="M34 9L31 15L27 13V8L27 4L34 9Z" fill="#A50044"/>
-          </svg>`;
-        }
-        if (style === 'verdiblanca') {
-          return `<svg width="34" height="36" viewBox="0 0 36 38" fill="none">
-            <path d="M9 4L2 9L5 15L9 13V34H27V13L31 15L34 9L27 4H22C21 7 15 7 14 4H9Z" fill="#ffffff" stroke="#334155" stroke-width="1"/>
-            <rect x="11" y="6" width="3.5" height="28" fill="#0BB363"/>
-            <rect x="17" y="6" width="3.5" height="28" fill="#0BB363"/>
-            <rect x="23" y="6" width="3.5" height="28" fill="#0BB363"/>
-          </svg>`;
-        }
-        if (style === 'roja') {
-          return `<svg width="34" height="36" viewBox="0 0 36 38" fill="none">
-            <path d="M9 4L2 9L5 15L9 13V34H27V13L31 15L34 9L27 4H22C21 7 15 7 14 4H9Z" fill="#e30613" stroke="#7f1d1d" stroke-width="1"/>
-            <path d="M14 4C15 7 21 7 22 4" stroke="#ffcc00" stroke-width="2"/>
-          </svg>`;
-        }
-        return `<svg width="34" height="36" viewBox="0 0 36 38" fill="none">
-          <path d="M9 4L2 9L5 15L9 13V34H27V13L31 15L34 9L27 4H22C21 7 15 7 14 4H9Z" fill="#f8fafc" stroke="#475569" stroke-width="1"/>
-          <path d="M2 9L5 15L9 13V4L2 9Z" fill="#1d4ed8"/>
-          <path d="M34 9L31 15L27 13V4L34 9Z" fill="#f97316"/>
-        </svg>`;
-      }
-
-      function svgDuffelBag() {
-        return `<svg width="136" height="106" viewBox="0 0 140 110" fill="none">
-          <defs>
-            <linearGradient id="bagRed" x1="15" y1="30" x2="115" y2="95" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#ff1e2d"/>
-              <stop offset="55%" stop-color="#b8040f"/>
-              <stop offset="100%" stop-color="#4a0408"/>
-            </linearGradient>
-            <linearGradient id="metalRim" x1="20" y1="20" x2="120" y2="85" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#f3f4f6"/>
-              <stop offset="50%" stop-color="#6b7280"/>
-              <stop offset="100%" stop-color="#e5e7eb"/>
-            </linearGradient>
-          </defs>
-          <path d="M22 42C16 56 18 78 32 88C48 99 88 99 106 86C122 74 122 50 112 36L92 26L42 28L22 42Z" fill="url(#bagRed)" stroke="url(#metalRim)" stroke-width="2.5"/>
-          <path d="M30 38C45 24 85 22 104 34C96 46 56 50 30 38Z" fill="#090a0d" stroke="url(#metalRim)" stroke-width="2.5"/>
-          <path d="M44 43C42 60 44 77 49 92" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" opacity="0.92"/>
-          <path d="M55 44C53 61 55 78 60 93" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" opacity="0.92"/>
-          <path d="M98 48C118 46 128 62 118 78C110 90 92 88 84 82" stroke="url(#metalRim)" stroke-width="6" stroke-linecap="round" fill="none"/>
-          <rect x="88" y="42" width="10" height="14" rx="2" fill="#e30613" stroke="#ffffff" stroke-width="1"/>
-        </svg>`;
-      }
-
-      window.setAuthTab = function (tab) {
-        state.authTab = tab;
-        state.authError = '';
-        render();
+        } catch {}
+      });
+      es.addEventListener("patch", fetchLatest);
+      es.onerror = () => {
+        badge.textContent = "POLLING ACTIVO";
       };
+      setInterval(fetchLatest, 2500);
+    }
 
-      window.syncAuth = function (key, val) {
-        state[key] = val;
-        if (key === 'regPlayerId') render();
-      };
+    async function pushStateToCloud() {
+      saveLocalState();
+      if (!FIREBASE_DB_URL) return;
+      const cleanUrl = FIREBASE_DB_URL.replace(/\/+$/, "");
+      await fetch(`${cleanUrl}/winamalta.json`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(state)
+      });
+    }
 
-      window.submitRegister = function (e) {
-        e.preventDefault();
-        const email = state.regEmail.trim().toLowerCase();
-        const pass = state.regPass;
-
-        if (!email || !email.includes('@')) {
-          state.authError = 'Introduce un correo electrónico válido.';
-          render();
+    function toggleAdmin() {
+      if (!adminMode) {
+        const pin = prompt("Introduce el PIN de la casa:");
+        if (pin !== ADMIN_PIN) {
+          alert("PIN incorrecto.");
           return;
         }
-        if (pass.length < 4) {
-          state.authError = 'La contraseña debe tener al menos 4 caracteres.';
-          render();
-          return;
-        }
-        const dupEmail = Object.values(state.players).some(p => p.claimed && p.email === email);
-        if (dupEmail) {
-          state.authError = 'Ese correo ya está registrado. Entra en "Iniciar Sesión".';
-          render();
-          return;
-        }
-
-        if (state.regPlayerId === 'custom') {
-          const name = state.regCustomName.trim();
-          if (name.length < 2) {
-            state.authError = 'Escribe un nombre de usuario.';
-            render();
-            return;
-          }
-          const id = 'u_custom_' + Date.now();
-          state.players[id] = {
-            id,
-            name,
-            isSquad: false,
-            claimed: true,
-            email,
-            password: pass,
-            balance: 1000.00
-          };
-          state.currentUserId = id;
-        } else {
-          const p = state.players[state.regPlayerId];
-          if (!p || p.claimed) {
-            state.authError = 'Este jugador ya tiene cuenta creada.';
-            render();
-            return;
-          }
-          p.claimed = true;
-          p.email = email;
-          p.password = pass;
-          state.currentUserId = p.id;
-        }
-
-        state.regEmail = '';
-        state.regPass = '';
-        state.regCustomName = '';
-        state.authError = '';
-        saveDB();
-        toast(`¡Bienvenido a WINAMALTA, ${state.players[state.currentUserId].name}!`, 'success');
-        render();
-      };
-
-      window.submitLogin = function (e) {
-        e.preventDefault();
-        const email = state.loginEmail.trim().toLowerCase();
-        const pass = state.loginPass;
-
-        const user = Object.values(state.players).find(p => p.claimed && p.email === email);
-        if (!user) {
-          state.authError = 'Correo no encontrado. Crea tu cuenta primero.';
-          render();
-          return;
-        }
-        if (user.password !== pass) {
-          state.authError = 'Contraseña incorrecta.';
-          render();
-          return;
-        }
-        state.currentUserId = user.id;
-        state.loginEmail = '';
-        state.loginPass = '';
-        state.authError = '';
-        saveDB();
-        toast(`Sesión iniciada como ${user.name}`, 'success');
-        render();
-      };
-
-      window.quickEnterPlayer = function (playerId) {
-        const p = state.players[playerId];
-        if (!p) return;
-        state.currentUserId = playerId;
-        saveDB();
-        toast(`Entraste como ${p.name} (1.000,00 €)`, 'success');
-        render();
-      };
-
-      window.logoutUser = function () {
-        state.currentUserId = null;
-        state.profileModalOpen = false;
-        state.slipModalOpen = false;
-        saveDB();
-        render();
-      };
-
-      window.setTopMode = function (mode) {
-        state.topMode = mode;
-        if (mode === 'sport') state.dockTab = 'home';
-        if (mode === 'ranking') state.dockTab = 'ranking';
-        if (mode === 'var') state.dockTab = 'var';
-        render();
-      };
-
-      window.setDockTab = function (tab) {
-        state.dockTab = tab;
-        if (tab === 'home' || tab === 'search') state.topMode = 'sport';
-        if (tab === 'ranking') state.topMode = 'ranking';
-        if (tab === 'var') state.topMode = 'var';
-        render();
-      };
-
-      window.setCatFilter = function (cat) {
-        state.catFilter = cat;
-        render();
-      };
-
-      window.toggleExpandMarket = function (mktId) {
-        state.expandedMarkets[mktId] = !state.expandedMarkets[mktId];
-        render();
-      };
-
-      window.updateSearch = function (val) {
-        state.searchQuery = val;
-        render();
-      };
-
-      window.setMyBetsSubTab = function (sub) {
-        state.myBetsSubTab = sub;
-        render();
-      };
-
-      function getCombiOdd() {
-        return state.slip.reduce((acc, s) => acc * Number(s.odd), 1);
+        adminMode = true;
+      } else {
+        adminMode = false;
       }
+      document.getElementById("adminToggleLabel").textContent = `Modo Casa: ${adminMode ? "ON" : "OFF"}`;
+      renderEvents();
+    }
 
-      function getTotalStake() {
-        if (state.slip.length === 0) return 0;
-        if (state.slipMode === 'combi' && state.slip.length > 1) {
-          return Math.max(0, parseFloat(state.combiStake) || 0);
-        }
-        return state.slip.reduce((sum, s) => sum + Math.max(0, parseFloat(state.simpleStakes[s.optionId]) || 0), 0);
+    async function updateOdd(eventId, optionId, newOddValue) {
+      const parsed = parseFloat(String(newOddValue).replace(",", "."));
+      if (!Number.isFinite(parsed) || parsed < 1.01) return;
+      const ev = state.events.find((x) => x.id === eventId);
+      if (!ev) return;
+      const opt = ev.options.find((o) => o.id === optionId);
+      if (!opt) return;
+      opt.odd = Number(parsed.toFixed(2));
+      renderAll();
+      await pushStateToCloud();
+    }
+
+    function selectOdd(eventId, optionId, eventTitle, optionLabel, odd) {
+      selectedSelection = { eventId, optionId, eventTitle, optionLabel, odd };
+      document.getElementById("selectedPickLabel").textContent = `${optionLabel} @ ${odd.toFixed(2)}`;
+      renderEvents();
+    }
+
+    async function placeBet() {
+      if (!selectedSelection) {
+        alert("Primero toca una cuota para elegir pronóstico.");
+        return;
       }
-
-      function getTotalWin() {
-        if (state.slip.length === 0) return 0;
-        if (state.slipMode === 'combi' && state.slip.length > 1) {
-          return (Math.max(0, parseFloat(state.combiStake) || 0)) * getCombiOdd();
-        }
-        return state.slip.reduce((sum, s) => {
-          const st = Math.max(0, parseFloat(state.simpleStakes[s.optionId]) || 0);
-          return sum + st * Number(s.odd);
-        }, 0);
-      }
-
-      window.togglePick = function (marketId, optionId, ev) {
-        if (ev) ev.stopPropagation();
-        const mkt = state.markets.find(m => m.id === marketId);
-        if (!mkt || mkt.isLocked || mkt.status === 'settled') {
-          toast('Mercado cerrado.', 'error');
-          return;
-        }
-        const opt = mkt.opciones.find(o => o.id === optionId);
-        if (!opt) return;
-
-        const exists = state.slip.some(s => s.optionId === optionId);
-        if (exists) {
-          state.slip = state.slip.filter(s => s.optionId !== optionId);
-          if (state.slip.length <= 1) state.slipMode = 'simple';
-        } else {
-          const prevCount = state.slip.length;
-          state.slip = [
-            ...state.slip.filter(s => s.marketId !== marketId),
-            {
-              marketId: mkt.id,
-              marketTitle: mkt.title,
-              optionId: opt.id,
-              optionLabel: opt.label,
-              odd: Number(opt.odd)
-            }
-          ];
-          if (!state.simpleStakes[opt.id]) state.simpleStakes[opt.id] = '10';
-          if (state.slip.length > 1 && prevCount === 1) state.slipMode = 'combi';
-        }
-        render();
-      };
-
-      window.openSlipModal = function (open) {
-        state.slipModalOpen = open;
-        render();
-      };
-
-      window.openProfileModal = function (open) {
-        state.profileModalOpen = open;
-        render();
-      };
-
-      window.setSlipMode = function (mode) {
-        state.slipMode = mode;
-        render();
-      };
-
-      window.changeSimpleStake = function (optId, val) {
-        state.simpleStakes[optId] = val;
-        render();
-      };
-
-      window.changeCombiStake = function (val) {
-        state.combiStake = val;
-        render();
-      };
-
-      window.quickAddStake = function (mode, optId, addVal, isAllIn) {
-        const user = state.players[state.currentUserId];
-        const bal = Number(user?.balance || 0);
-        if (mode === 'combi') {
-          state.combiStake = isAllIn ? String(Math.floor(bal)) : String((parseFloat(state.combiStake) || 0) + addVal);
-        } else {
-          state.simpleStakes[optId] = isAllIn ? String(Math.floor(bal)) : String((parseFloat(state.simpleStakes[optId]) || 0) + addVal);
-        }
-        render();
-      };
-
-      window.clearSlip = function () {
-        state.slip = [];
-        state.slipMode = 'simple';
-        state.slipModalOpen = false;
-        render();
-      };
-
-      window.confirmPlaceBet = function () {
-        const user = state.players[state.currentUserId];
-        if (!user) return;
-        const bal = Number(user.balance || 0);
-        const totalStake = getTotalStake();
-
-        if (state.slip.length === 0 || totalStake <= 0) {
-          toast('Introduce un importe válido.', 'error');
-          return;
-        }
-        if (totalStake > bal) {
-          toast('Saldo insuficiente.', 'error');
-          return;
-        }
-
-        if (state.slipMode === 'combi' && state.slip.length > 1) {
-          const st = parseFloat(state.combiStake);
-          const odd = getCombiOdd();
-          state.bets.unshift({
-            id: 'b_' + Date.now(),
-            playerId: user.id,
-            playerName: user.name,
-            type: 'combi',
-            selections: state.slip.map(s => ({ ...s, status: 'pending' })),
-            totalOdd: Number(odd.toFixed(2)),
-            stake: Number(st.toFixed(2)),
-            potentialWin: Number((st * odd).toFixed(2)),
-            status: 'pending',
-            createdAt: Date.now()
-          });
-        } else {
-          state.slip.forEach((s, idx) => {
-            const st = parseFloat(state.simpleStakes[s.optionId]) || 0;
-            if (st <= 0) return;
-            state.bets.unshift({
-              id: 'b_' + Date.now() + '_' + idx,
-              playerId: user.id,
-              playerName: user.name,
-              type: 'simple',
-              selections: [{ ...s, status: 'pending' }],
-              totalOdd: Number(s.odd.toFixed(2)),
-              stake: Number(st.toFixed(2)),
-              potentialWin: Number((st * s.odd).toFixed(2)),
-              status: 'pending',
-              createdAt: Date.now()
-            });
-          });
-        }
-
-        user.balance = Number((bal - totalStake).toFixed(2));
-        state.slip = [];
-        state.slipModalOpen = false;
-        state.dockTab = 'mybets';
-        saveDB();
-        toast(`¡Apuesta confirmada por ${fmtEur(totalStake)}!`, 'success');
-        render();
-      };
-
-      window.unlockAdmin = function (e) {
-        e.preventDefault();
-        const val = document.getElementById('pin-input')?.value;
-        if (val === '1234') {
-          state.adminUnlocked = true;
-          toast('Sala del VAR desbloqueada.', 'success');
-          render();
-        } else {
-          toast('PIN incorrecto (usa 1234).', 'error');
-        }
-      };
-
-      window.syncDraft = function (key, val) {
-        state.draftMarket[key] = val;
-      };
-
-      window.syncDraftOption = function (idx, key, val) {
-        state.draftMarket.opciones[idx][key] = val;
-      };
-
-      window.addDraftOption = function () {
-        state.draftMarket.opciones.push({ label: '', tag: 'Especial', odd: '2.50' });
-        render();
-      };
-
-      window.publishMarket = function (e) {
-        e.preventDefault();
-        const d = state.draftMarket;
-        if (!d.title.trim()) {
-          toast('Escribe el título del mercado.', 'error');
-          return;
-        }
-        const validOpts = d.opciones.filter(o => o.label.trim() && parseFloat(o.odd) >= 1.01);
-        if (validOpts.length < 2) {
-          toast('Añade al menos 2 opciones.', 'error');
-          return;
-        }
-        const newId = 'mkt_' + Date.now();
-        const mapped = validOpts.map((o, i) => ({
-          id: `opt_${Date.now()}_${i}`,
-          label: o.label.trim(),
-          tag: o.tag.trim() || 'Malta',
-          odd: Number(parseFloat(o.odd).toFixed(2))
-        }));
-        state.markets.unshift({
-          id: newId,
-          category: d.category,
-          comp: d.comp.trim() || 'Malta Cup • Especial',
-          time: d.isLive ? 'EN VIVO' : '23:30',
-          isLive: Boolean(d.isLive),
-          isLocked: false,
-          status: 'open',
-          winningOptionId: null,
-          leftName: mapped[0].label,
-          leftJersey: 'blaugrana',
-          rightName: mapped[1].label,
-          rightJersey: 'verdiblanca',
-          hotBadge: '+99 👤',
-          title: d.title.trim(),
-          subtitle: d.subtitle.trim() || 'Cuota oficial WINAMALTA',
-          featuredIds: mapped.slice(0, 3).map(x => x.id),
-          pcts: [50, 30, 20],
-          opciones: mapped
-        });
-        state.expandedMarkets[newId] = true;
-        state.draftMarket.title = '';
-        state.draftMarket.subtitle = '';
-        state.draftMarket.opciones = [
-          { label: '', tag: 'Cuota especial', odd: '2.00' },
-          { label: '', tag: 'Cuota especial', odd: '2.50' }
-        ];
-        saveDB();
-        toast('Nuevo mercado publicado en inicio.', 'success');
-        render();
-      };
-
-      window.adminToggleLock = function (mktId) {
-        const m = state.markets.find(x => x.id === mktId);
-        if (m) {
-          m.isLocked = !m.isLocked;
-          saveDB();
-          render();
-        }
-      };
-
-      window.adminStartOddEdit = function (mktId, optId) {
-        state.editingOdd = { mktId, optId };
-        render();
-      };
-
-      window.adminSaveOddEdit = function (mktId, optId) {
-        const val = parseFloat(document.getElementById('edit-odd-' + optId)?.value);
-        if (isNaN(val) || val < 1.01) {
-          toast('Cuota mínima 1,01', 'error');
-          return;
-        }
-        const m = state.markets.find(x => x.id === mktId);
-        const o = m?.opciones.find(x => x.id === optId);
-        if (o) o.odd = Number(val.toFixed(2));
-        state.editingOdd = null;
-        saveDB();
-        toast('Cuota actualizada.', 'success');
-        render();
-      };
-
-      window.adminSettleOption = function (mktId, winOptId) {
-        const m = state.markets.find(x => x.id === mktId);
-        if (!m || m.status === 'settled') return;
-        m.status = 'settled';
-        m.isLocked = true;
-        m.isLive = false;
-        m.winningOptionId = winOptId;
-
-        state.bets.forEach(b => {
-          if (b.status !== 'pending') return;
-          if (!b.selections.some(s => s.marketId === mktId)) return;
-
-          b.selections.forEach(s => {
-            if (s.marketId === mktId) {
-              s.status = s.optionId === winOptId ? 'won' : 'lost';
-            }
-          });
-
-          if (b.selections.some(s => s.status === 'lost')) {
-            b.status = 'lost';
-          } else if (b.selections.every(s => s.status === 'won')) {
-            b.status = 'won';
-            const user = state.players[b.playerId];
-            if (user) user.balance = Number((Number(user.balance) + Number(b.potentialWin)).toFixed(2));
-          }
-        });
-
-        state.slip = state.slip.filter(s => s.marketId !== mktId);
-        saveDB();
-        toast('¡Resultado liquidado y premios pagados!', 'success');
-        render();
-      };
-
-      window.adminResetPass = function (playerId) {
-        const inp = document.getElementById('reset-pw-' + playerId);
-        const newPw = inp?.value.trim();
-        if (!newPw || newPw.length < 4) {
-          toast('Mínimo 4 caracteres.', 'error');
-          return;
-        }
-        const p = state.players[playerId];
-        if (p) {
-          p.password = newPw;
-          saveDB();
-          toast(`Contraseña cambiada para ${p.name}`, 'success');
-          render();
-        }
-      };
-
-      window.adminAddBalance = function (playerId, delta) {
-        const p = state.players[playerId];
-        if (!p) return;
-        p.balance = Math.max(0, Number((Number(p.balance) + delta).toFixed(2)));
-        saveDB();
-        toast(`Saldo de ${p.name}: ${fmtEur(p.balance)}`, 'success');
-        render();
-      };
-
-      function renderAuthView() {
-        const players = Object.values(state.players);
-        const isReg = state.authTab === 'register';
-
-        return `
-          <div class="auth-screen">
-            <div class="auth-box">
-              <div class="auth-brand">
-                <div class="auth-brand-title">
-                  <span class="w-strike">W</span>INAMALTA
-                </div>
-                <p style="font-size:12px; color:var(--text-muted); margin-top:4px;">
-                  Casa de apuestas oficial del viaje • <strong style="color:var(--gold-text);">1.000,00 €</strong> iniciales
-                </p>
-              </div>
-
-              <div class="auth-pills">
-                <button type="button" class="auth-pill-btn ${!isReg ? 'active' : ''}" onclick="setAuthTab('login')">
-                  Iniciar Sesión
-                </button>
-                <button type="button" class="auth-pill-btn ${isReg ? 'active' : ''}" onclick="setAuthTab('register')">
-                  Crear Cuenta
-                </button>
-              </div>
-
-              ${state.authError ? `<div class="auth-err">⚠️ ${esc(state.authError)}</div>` : ''}
-
-              ${isReg ? `
-                <form onsubmit="submitRegister(event)">
-                  <div class="field-group">
-                    <label class="field-label">Elige tu jugador (1.000,00 €)</label>
-                    <select class="field-input" onchange="syncAuth('regPlayerId', this.value)">
-                      ${players.filter(p => p.isSquad).map(p => `
-                        <option value="${p.id}" ${state.regPlayerId === p.id ? 'selected' : ''} ${p.claimed ? 'disabled' : ''}>
-                          ${esc(p.name)} ${p.claimed ? '(Ya registrada ✓)' : '• 1.000,00 €'}
-                        </option>
-                      `).join('')}
-                      <option value="custom" ${state.regPlayerId === 'custom' ? 'selected' : ''}>
-                        + Crear usuario extra / invitado
-                      </option>
-                    </select>
-                  </div>
-
-                  ${state.regPlayerId === 'custom' ? `
-                    <div class="field-group">
-                      <label class="field-label">Nombre de usuario</label>
-                      <input type="text" class="field-input" placeholder="Ej: Rafa" value="${esc(state.regCustomName)}" oninput="syncAuth('regCustomName', this.value)" required />
-                    </div>
-                  ` : ''}
-
-                  <div class="field-group">
-                    <label class="field-label">Correo electrónico</label>
-                    <input type="email" class="field-input" placeholder="colega@malta.com" value="${esc(state.regEmail)}" oninput="syncAuth('regEmail', this.value)" required />
-                  </div>
-
-                  <div class="field-group">
-                    <label class="field-label">Contraseña</label>
-                    <input type="password" class="field-input" placeholder="Mínimo 4 caracteres" value="${esc(state.regPass)}" oninput="syncAuth('regPass', this.value)" required />
-                  </div>
-
-                  <button type="submit" class="btn-wina-red">Crear Cuenta y Entrar</button>
-                </form>
-              ` : `
-                <form onsubmit="submitLogin(event)">
-                  <div class="field-group">
-                    <label class="field-label">Correo electrónico</label>
-                    <input type="email" class="field-input" placeholder="colega@malta.com" value="${esc(state.loginEmail)}" oninput="syncAuth('loginEmail', this.value)" required />
-                  </div>
-
-                  <div class="field-group">
-                    <label class="field-label">Contraseña</label>
-                    <input type="password" class="field-input" placeholder="••••••••" value="${esc(state.loginPass)}" oninput="syncAuth('loginPass', this.value)" required />
-                  </div>
-
-                  <button type="submit" class="btn-wina-red">Entrar a WINAMALTA</button>
-                </form>
-              `}
-
-              <div class="quick-demo-box">
-                <div style="font-size:10px; font-weight:800; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.5px;">
-                  ⚡ Acceso rápido sin registro (Vista previa):
-                </div>
-                <div class="quick-chips">
-                  ${players.filter(p => p.isSquad).map(p => `
-                    <button type="button" class="quick-chip-user" onclick="quickEnterPlayer('${p.id}')">
-                      ${esc(p.name)}
-                    </button>
-                  `).join('')}
-                </div>
-              </div>
-            </div>
-          </div>
-        `;
-      }
-
-      function renderSportFeed(isSearchMode) {
-        const categories = [
-          { id: 'all', icon: '🔥', count: state.markets.length },
-          { id: 'futbol', icon: '⚽', count: state.markets.filter(m => m.category === 'futbol').length },
-          { id: 'salseo', icon: '❤️‍🔥', count: state.markets.filter(m => m.category === 'salseo').length },
-          { id: 'fidelidad', icon: '🃏', count: state.markets.filter(m => m.category === 'fidelidad').length },
-          { id: 'pichichi', icon: '🏆', count: 10 }
-        ];
-
-        let filtered = state.markets.filter(m => {
-          if (state.catFilter !== 'all' && state.catFilter !== 'pichichi' && m.category !== state.catFilter) return false;
-          if (isSearchMode && state.searchQuery.trim()) {
-            const q = state.searchQuery.toLowerCase();
-            const matchTitle = m.title.toLowerCase().includes(q) || m.comp.toLowerCase().includes(q);
-            const matchOpt = m.opciones.some(o => o.label.toLowerCase().includes(q) || (o.tag && o.tag.toLowerCase().includes(q)));
-            return matchTitle || matchOpt;
-          }
-          return true;
-        });
-
-        return `
-          <div class="cat-bubbles-bar">
-            ${categories.map(c => `
-              <button class="cat-bubble ${state.catFilter === c.id ? 'active' : ''}" onclick="setCatFilter('${c.id}')">
-                <span class="cat-icon-circle">${c.icon}</span>
-                <span class="cat-count">${c.count}</span>
-              </button>
-            `).join('')}
-          </div>
-
-          ${isSearchMode ? `
-            <div style="padding: 4px 12px 10px;">
-              <input
-                type="text"
-                class="field-input"
-                placeholder="🔍 Buscar colega (Borja, Jaime, Iago, Cacha...) o cuota..."
-                value="${esc(state.searchQuery)}"
-                oninput="updateSearch(this.value)"
-              />
-            </div>
-          ` : ''}
-
-          <div class="feed-container">
-            ${filtered.map(mkt => {
-              const isExpanded = Boolean(state.expandedMarkets[mkt.id]);
-              const isSettled = mkt.status === 'settled';
-              const featuredOpts = mkt.featuredIds
-                .map(fid => mkt.opciones.find(o => o.id === fid))
-                .filter(Boolean);
-
-              return `
-                <div class="wina-match-card">
-                  <div class="wina-card-top">
-                    <svg class="wina-card-geo" viewBox="0 0 140 58" fill="none">
-                      <polygon points="35,0 75,0 50,58 10,58" fill="#e30613"/>
-                      <polygon points="75,0 110,0 85,58 50,58" fill="#f5b800"/>
-                      <polygon points="110,0 140,0 115,58 85,58" fill="#ff6b00"/>
-                    </svg>
-                    <div class="comp-label">
-                      <span>⚽ 🇲🇹</span>
-                      <span>${esc(mkt.comp)}</span>
-                    </div>
-                    <button class="jersey-badge" onclick="toggleExpandMarket('${mkt.id}')">
-                      <span>👕</span>
-                      <span>${mkt.opciones.length}</span>
-                    </button>
-                  </div>
-
-                  <div class="wina-hero-stage" onclick="toggleExpandMarket('${mkt.id}')">
-                    <div class="hero-duel-row">
-                      <div class="team-col">
-                        ${svgJersey(mkt.leftJersey)}
-                        <span class="team-name">${esc(mkt.leftName)}</span>
-                      </div>
-                      <div class="match-time-center">
-                        <span class="time-pill">${esc(mkt.time)}</span>
-                        ${mkt.isLive && !isSettled ? `<span class="live-dot-tag">EN VIVO</span>` : ''}
-                        ${isSettled ? `<span class="live-dot-tag" style="background:#10b981;color:#000;">FINAL</span>` : ''}
-                      </div>
-                      <div class="team-col">
-                        ${svgJersey(mkt.rightJersey)}
-                        <span class="team-name">${esc(mkt.rightName)}</span>
-                      </div>
-                    </div>
-
-                    <div style="text-align:center; font-size:13px; font-weight:800; color:#fff; margin-bottom:12px;">
-                      ${esc(mkt.title)}
-                    </div>
-
-                    <div class="wina-odds-trio">
-                      ${featuredOpts.map((opt, idx) => {
-                        const isSel = state.slip.some(s => s.optionId === opt.id);
-                        const pct = mkt.pcts[idx] || 33;
-                        const barColor = pct >= 50 ? 'var(--green-wina)' : pct >= 25 ? 'var(--orange-wina)' : 'var(--red-wina)';
-                        return `
-                          <div class="odd-col-wrap">
-                            ${idx === 2 ? `<span class="hot-bet-tag">${esc(mkt.hotBadge)}</span>` : ''}
-                            <button
-                              class="wina-white-odd-btn ${isSel ? 'selected' : ''}"
-                              ${(mkt.isLocked || isSettled) ? 'disabled' : ''}
-                              onclick="togglePick('${mkt.id}', '${opt.id}', event)"
-                            >
-                              <span class="w-odd-name">${esc(opt.label)}</span>
-                              <span class="w-odd-num">${fmtOdd(opt.odd)}</span>
-                            </button>
-                            <div class="pct-bar-row">
-                              <span class="pct-text">${pct}%</span>
-                              <div class="pct-track">
-                                <div class="pct-fill" style="width:${pct}%; background:${barColor};"></div>
-                              </div>
-                            </div>
-                          </div>
-                        `;
-                      }).join('')}
-                    </div>
-                  </div>
-
-                  ${isExpanded ? `
-                    <div class="expanded-markets-panel">
-                      <div class="expanded-header">
-                        <span>Plantilla completa (${mkt.opciones.length} selecciones)</span>
-                        <span style="color:var(--gold-text);">Pulsa para apostar</span>
-                      </div>
-                      <div class="all-players-odds-grid">
-                        ${mkt.opciones.map(opt => {
-                          const isSel = state.slip.some(s => s.optionId === opt.id);
-                          const isWin = isSettled && mkt.winningOptionId === opt.id;
-                          return `
-                            <button
-                              class="player-white-pill ${isSel ? 'selected' : ''} ${isWin ? 'winner' : ''}"
-                              ${(mkt.isLocked || isSettled) ? 'disabled' : ''}
-                              onclick="togglePick('${mkt.id}', '${opt.id}', event)"
-                            >
-                              <div>
-                                <div class="p-pill-label">${isWin ? '✅ ' : ''}${esc(opt.label)}</div>
-                                ${opt.tag ? `<span class="p-pill-sub">${esc(opt.tag)}</span>` : ''}
-                              </div>
-                              <span class="p-pill-odd">${fmtOdd(opt.odd)}</span>
-                            </button>
-                          `;
-                        }).join('')}
-                      </div>
-                    </div>
-                  ` : ''}
-
-                  <button class="expand-toggle-bar" onclick="toggleExpandMarket('${mkt.id}')">
-                    ${isExpanded ? '▲ Ocultar plantilla completa' : `▼ Ver los ${mkt.opciones.length} colegas y cuotas`}
-                  </button>
-                </div>
-              `;
-            }).join('')}
-          </div>
-        `;
-      }
-
-      function renderMyBetsView() {
-        const myBets = state.bets.filter(b => b.playerId === state.currentUserId);
-        const pendingBets = myBets.filter(b => b.status === 'pending');
-        const wonBets = myBets.filter(b => b.status === 'won');
-        const settledBets = myBets.filter(b => b.status !== 'pending');
-
-        const listToShow =
-          state.myBetsSubTab === 'pending' ? pendingBets :
-          state.myBetsSubTab === 'won' ? wonBets : settledBets;
-
-        return `
-          <div class="mybets-subtabs">
-            <button class="subtab-btn ${state.myBetsSubTab === 'pending' ? 'active' : ''}" onclick="setMyBetsSubTab('pending')">
-              En curso (${pendingBets.length})
-            </button>
-            <button class="subtab-btn ${state.myBetsSubTab === 'won' ? 'active' : ''}" onclick="setMyBetsSubTab('won')">
-              Ganadas
-            </button>
-            <button class="subtab-btn ${state.myBetsSubTab === 'settled' ? 'active' : ''}" onclick="setMyBetsSubTab('settled')">
-              Finalizadas
-            </button>
-          </div>
-
-          ${listToShow.length === 0 ? `
-            <div class="empty-duffel-state">
-              ${svgDuffelBag()}
-              <div class="empty-duffel-title">Ninguna apuesta</div>
-              <div class="empty-duffel-sub">Añade selecciones haciendo clic en las cuotas</div>
-              <button class="btn-wina-white" style="max-width:270px;" onclick="setDockTab('home')">
-                Ver partidos destacados
-              </button>
-            </div>
-          ` : `
-            <div class="feed-container">
-              ${listToShow.map(b => `
-                <div class="wina-match-card" style="padding:14px;">
-                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; padding-bottom:8px; border-bottom:1px solid #22252d;">
-                    <span style="background:#1c1e24; font-size:10px; font-weight:900; padding:3px 8px; border-radius:6px; text-transform:uppercase;">
-                      ${b.type === 'combi' ? `COMBINADA (${b.selections.length})` : 'APUESTA SIMPLE'}
-                    </span>
-                    ${b.status === 'pending' ? `<span style="color:var(--gold-text); font-size:11px; font-weight:800;">● En curso</span>` :
-                      b.status === 'won' ? `<span style="color:var(--green-wina); font-size:11px; font-weight:900;">✅ GANADA (+${fmtEur(b.potentialWin)})</span>` :
-                      `<span style="color:#f87171; font-size:11px; font-weight:800;">✕ Perdida</span>`}
-                  </div>
-
-                  ${b.selections.map(s => `
-                    <div style="background:#0a0b0d; border:1px solid #1e2028; border-radius:9px; padding:8px 10px; margin-bottom:6px; display:flex; justify-content:space-between; align-items:center;">
-                      <div>
-                        <div style="font-size:10px; color:var(--text-muted);">${esc(s.marketTitle)}</div>
-                        <div style="font-size:13px; font-weight:800; color:#fff;">${esc(s.optionLabel)}</div>
-                      </div>
-                      <span style="background:#ffffff; color:var(--red-wina); font-weight:900; font-size:13px; padding:3px 8px; border-radius:6px;">
-                        ${fmtOdd(s.odd)}
-                      </span>
-                    </div>
-                  `).join('')}
-
-                  <div style="display:flex; justify-content:space-between; font-size:12px; margin-top:10px; padding-top:8px; border-top:1px solid #22252d;">
-                    <span style="color:var(--text-muted);">Importe: <strong style="color:#fff;">${fmtEur(b.stake)}</strong></span>
-                    <span style="color:var(--text-muted);">Cuota: <strong style="color:var(--gold-text);">${fmtOdd(b.totalOdd)}</strong></span>
-                    <span style="color:var(--text-muted);">Ganancia: <strong style="color:${b.status === 'won' ? 'var(--green-wina)' : '#fff'};">${fmtEur(b.potentialWin)}</strong></span>
-                  </div>
-                </div>
-              `).join('')}
-            </div>
-          `}
-        `;
-      }
-
-      function renderVarDictionaryView() {
-        return `
-          <div class="clean-card">
-            <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
-              <span style="background:var(--red-wina); color:#fff; font-size:10px; font-weight:900; padding:2px 7px; border-radius:5px;">REGLAMENTO</span>
-              <h2 style="font-size:17px; font-weight:900;">Diccionario VAR Oficial Malta</h2>
-            </div>
-            <p style="font-size:12px; color:var(--text-muted); margin-bottom:14px;">
-              Equivalencias oficiales para liquidar todas las apuestas del viaje sin discusiones.
-            </p>
-            ${VAR_DICTIONARY.map(item => `
-              <div style="background:#0a0b0d; border:1px solid #22252d; border-radius:12px; padding:12px; margin-bottom:8px; display:flex; align-items:flex-start; gap:10px;">
-                <span style="font-size:20px;">${item.icon}</span>
-                <div>
-                  <div style="font-size:14px; font-weight:800; color:#fff;">${esc(item.title)}</div>
-                  <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">${esc(item.desc)}</div>
-                </div>
-              </div>
-            `).join('')}
-          </div>
-        `;
-      }
-
-      function renderRankingView() {
-        const ranking = Object.values(state.players).map(p => {
-          const inPlay = state.bets
-            .filter(b => b.playerId === p.id && b.status === 'pending')
-            .reduce((sum, b) => sum + Number(b.stake || 0), 0);
-          const total = Number(p.balance || 0) + inPlay;
-          return { ...p, inPlay, total, diff: total - 1000 };
-        }).sort((a, b) => b.total - a.total);
-
-        return `
-          <div class="clean-card">
-            <h2 style="font-size:17px; font-weight:900; margin-bottom:4px;">🏆 Clasificación General Malta</h2>
-            <p style="font-size:12px; color:var(--text-muted); margin-bottom:12px;">
-              Patrimonio total (Saldo disponible + Apuestas en curso)
-            </p>
-            ${ranking.map((r, i) => {
-              const isMe = r.id === state.currentUserId;
-              return `
-                <div class="rank-row" style="${isMe ? 'background:rgba(227,6,19,0.14); border-radius:10px;' : ''}">
-                  <div style="display:flex; align-items:center; gap:10px;">
-                    <span style="font-weight:900; font-size:14px; color:${i === 0 ? 'var(--gold-text)' : 'var(--text-muted)'}; width:24px;">
-                      #${i + 1}
-                    </span>
-                    <div>
-                      <div style="font-size:14px; font-weight:800; color:#fff;">
-                        ${esc(r.name)} ${isMe ? `<span style="background:var(--red-wina); font-size:9px; padding:1px 5px; border-radius:4px; margin-left:4px;">TÚ</span>` : ''}
-                      </div>
-                      <div style="font-size:11px; color:var(--text-muted);">
-                        Libre: ${fmtEur(r.balance)} • En juego: ${fmtEur(r.inPlay)}
-                      </div>
-                    </div>
-                  </div>
-                  <div style="text-align:right;">
-                    <div style="font-size:15px; font-weight:900; color:var(--gold-text);">${fmtEur(r.total)}</div>
-                    <div style="font-size:11px; font-weight:700; color:${r.diff >= 0 ? 'var(--green-wina)' : '#f87171'};">
-                      ${r.diff >= 0 ? '+' : ''}${fmtEur(r.diff)}
-                    </div>
-                  </div>
-                </div>
-              `;
-            }).join('')}
-          </div>
-        `;
-      }
-
-      function renderAdminView() {
-        if (!state.adminUnlocked) {
-          return `
-            <div class="clean-card" style="text-align:center; padding:28px 18px;">
-              <div style="font-size:32px; margin-bottom:8px;">🛡️</div>
-              <h2 style="font-size:17px; font-weight:900;">Sala del VAR / Admin</h2>
-              <p style="font-size:12px; color:var(--text-muted); margin:6px 0 16px;">
-                Introduce el PIN de árbitro para publicar cuotas, liquidar resultados o cambiar claves (PIN: <strong style="color:var(--gold-text);">1234</strong>).
-              </p>
-              <form onsubmit="unlockAdmin(event)" style="display:flex; gap:8px; max-width:280px; margin:0 auto;">
-                <input id="pin-input" type="password" class="field-input" placeholder="1234" style="text-align:center; font-weight:900; letter-spacing:3px;" />
-                <button type="submit" class="btn-wina-red" style="width:auto; padding:0 18px; margin:0;">Entrar</button>
-              </form>
-            </div>
-          `;
-        }
-
-        const d = state.draftMarket;
-        return `
-          <div class="clean-card">
-            <h3 style="font-size:15px; font-weight:900; margin-bottom:12px;">➕ Publicar Nueva Cuota</h3>
-            <form onsubmit="publishMarket(event)">
-              <div class="field-group">
-                <label class="field-label">Título del Mercado *</label>
-                <input type="text" class="field-input" placeholder="Ej: Borja - Remate a puerta antes de las 3:00" value="${esc(d.title)}" oninput="syncDraft('title', this.value)" required />
-              </div>
-              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px;">
-                <div>
-                  <label class="field-label">Competición / Noche</label>
-                  <input type="text" class="field-input" value="${esc(d.comp)}" oninput="syncDraft('comp', this.value)" />
-                </div>
-                <div>
-                  <label class="field-label">Categoría</label>
-                  <select class="field-input" onchange="syncDraft('category', this.value)">
-                    <option value="futbol" ${d.category === 'futbol' ? 'selected' : ''}>Remates &amp; Goles</option>
-                    <option value="salseo" ${d.category === 'salseo' ? 'selected' : ''}>Especiales Iago</option>
-                    <option value="fidelidad" ${d.category === 'fidelidad' ? 'selected' : ''}>Fidelidad &amp; Salseo</option>
-                  </select>
-                </div>
-              </div>
-              <label class="field-label">Opciones y Cuotas</label>
-              ${d.opciones.map((o, i) => `
-                <div style="display:flex; gap:6px; margin-bottom:6px;">
-                  <input type="text" class="field-input" placeholder="Opción ${i + 1}" value="${esc(o.label)}" oninput="syncDraftOption(${i}, 'label', this.value)" />
-                  <input type="number" step="0.05" class="field-input" style="width:90px; text-align:right; color:var(--gold-text); font-weight:900;" value="${esc(o.odd)}" oninput="syncDraftOption(${i}, 'odd', this.value)" />
-                </div>
-              `).join('')}
-              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px;">
-                <button type="button" onclick="addDraftOption()" style="background:none;border:none;color:var(--gold-text);font-size:12px;font-weight:800;cursor:pointer;">+ Añadir opción</button>
-                <button type="submit" class="btn-wina-red" style="width:auto; padding:10px 20px; margin:0;">Publicar</button>
-              </div>
-            </form>
-          </div>
-
-          <div class="clean-card">
-            <h3 style="font-size:15px; font-weight:900; margin-bottom:12px;">⚖️ Liquidar Apuestas y Editar Cuotas</h3>
-            ${state.markets.map(m => `
-              <div style="background:#0a0b0d; border:1px solid #22252d; border-radius:12px; padding:10px; margin-bottom:10px;">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-                  <strong style="font-size:13px;">${esc(m.title)}</strong>
-                  ${m.status !== 'settled' ? `
-                    <button onclick="adminToggleLock('${m.id}')" class="q-stake-btn" style="padding:4px 8px;">
-                      ${m.isLocked ? '🔓 Abrir' : '🔒 Cerrar'}
-                    </button>
-                  ` : `<span style="color:var(--green-wina); font-size:11px; font-weight:800;">Liquidado</span>`}
-                </div>
-                ${m.opciones.map(o => {
-                  const isEd = state.editingOdd && state.editingOdd.optId === o.id;
-                  return `
-                    <div style="display:flex; justify-content:space-between; align-items:center; padding:6px 0; border-top:1px solid #181a20; gap:6px;">
-                      <span style="font-size:12px;">${esc(o.label)}</span>
-                      <div style="display:flex; align-items:center; gap:5px;">
-                        ${isEd ? `
-                          <input id="edit-odd-${o.id}" type="number" step="0.05" value="${o.odd}" style="width:60px; background:#1c1e24; border:1px solid var(--gold-wina); color:#fff; padding:3px 6px; border-radius:6px; font-size:12px;" />
-                          <button onclick="adminSaveOddEdit('${m.id}','${o.id}')" class="q-stake-btn" style="background:var(--green-wina);color:#000;">✓</button>
-                        ` : `
-                          <button onclick="adminStartOddEdit('${m.id}','${o.id}')" ${m.status === 'settled' ? 'disabled' : ''} class="q-stake-btn" style="color:var(--gold-text); padding:4px 8px;">
-                            ${fmtOdd(o.odd)} ✏️
-                          </button>
-                          ${m.status !== 'settled' ? `
-                            <button onclick="adminSettleOption('${m.id}','${o.id}')" class="q-stake-btn" style="background:var(--green-wina);color:#000; padding:4px 8px;">
-                              GANADORA
-                            </button>
-                          ` : ''}
-                        `}
-                      </div>
-                    </div>
-                  `;
-                }).join('')}
-              </div>
-            `).join('')}
-          </div>
-
-          <div class="clean-card">
-            <h3 style="font-size:15px; font-weight:900; margin-bottom:10px;">🔐 Cuentas, Contraseñas y Saldos</h3>
-            ${Object.values(state.players).map(p => `
-              <div style="padding:10px 0; border-bottom:1px solid #1e2028;">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-                  <div>
-                    <strong style="font-size:13px;">${esc(p.name)}</strong>
-                    <span style="font-size:11px; color:var(--text-muted); margin-left:6px;">${p.claimed ? esc(p.email) : 'Sin registrar'}</span>
-                  </div>
-                  <strong style="color:var(--gold-text); font-size:13px;">${fmtEur(p.balance)}</strong>
-                </div>
-                <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                  <button onclick="adminAddBalance('${p.id}', -100)" class="q-stake-btn" style="padding:4px 8px;">-100€</button>
-                  <button onclick="adminAddBalance('${p.id}', 100)" class="q-stake-btn" style="padding:4px 8px;">+100€</button>
-                  ${p.claimed ? `
-                    <input id="reset-pw-${p.id}" type="text" placeholder="Nueva clave" style="width:95px; background:#0a0b0d; border:1px solid #282b33; color:#fff; border-radius:6px; padding:3px 7px; font-size:11px;" />
-                    <button onclick="adminResetPass('${p.id}')" class="q-stake-btn" style="padding:4px 8px; color:var(--gold-text);">Cambiar clave</button>
-                  ` : ''}
-                </div>
-              </div>
-            `).join('')}
-          </div>
-        `;
-      }
-
-      function renderSlipModal(user) {
-        if (!state.slipModalOpen) return '';
-        const count = state.slip.length;
-        const combiOdd = getCombiOdd();
-        const totalStake = getTotalStake();
-        const totalWin = getTotalWin();
-        const bal = Number(user.balance || 0);
-
-        return `
-          <div class="modal-backdrop" onclick="if(event.target===this) openSlipModal(false)">
-            <div class="modal-sheet">
-              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-                <div style="display:flex; align-items:center; gap:8px;">
-                  <strong style="font-size:16px; font-weight:900;">🎟️ Boleto WINAMALTA</strong>
-                  <span style="background:var(--red-wina); font-size:11px; font-weight:900; padding:2px 8px; border-radius:99px;">${count}</span>
-                </div>
-                <div style="display:flex; gap:8px;">
-                  ${count > 0 ? `<button onclick="clearSlip()" style="background:none;border:none;color:var(--text-muted);font-size:12px;text-decoration:underline;cursor:pointer;">Vaciar</button>` : ''}
-                  <button onclick="openSlipModal(false)" style="background:#1c1e24;border:none;color:#fff;width:28px;height:28px;border-radius:50%;font-weight:900;cursor:pointer;">✕</button>
-                </div>
-              </div>
-
-              ${count > 1 ? `
-                <div class="auth-pills" style="margin-bottom:12px;">
-                  <button type="button" class="auth-pill-btn ${state.slipMode === 'simple' ? 'active' : ''}" onclick="setSlipMode('simple')">
-                    Simples (${count})
-                  </button>
-                  <button type="button" class="auth-pill-btn ${state.slipMode === 'combi' ? 'active' : ''}" onclick="setSlipMode('combi')">
-                    Combinada
-                  </button>
-                </div>
-              ` : ''}
-
-              ${state.slip.map(s => `
-                <div class="slip-selection-card">
-                  <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--text-muted);">
-                    <span>${esc(s.marketTitle)}</span>
-                    <button onclick="togglePick('${s.marketId}','${s.optionId}',event)" style="background:none;border:none;color:#9ca3af;cursor:pointer;font-weight:900;">✕</button>
-                  </div>
-                  <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px;">
-                    <strong style="font-size:14px;">${esc(s.optionLabel)}</strong>
-                    <span style="background:#ffffff; color:var(--red-wina); font-weight:900; font-size:13px; padding:2px 8px; border-radius:6px;">
-                      ${fmtOdd(s.odd)}
-                    </span>
-                  </div>
-
-                  ${(state.slipMode === 'simple' || count === 1) ? `
-                    <div style="margin-top:8px; padding-top:8px; border-top:1px solid #1e2028;">
-                      <div style="display:flex; justify-content:space-between; align-items:center;">
-                        <span style="font-size:12px; color:var(--text-muted);">Importe (€):</span>
-                        <input
-                          type="number"
-                          min="1"
-                          value="${esc(state.simpleStakes[s.optionId] || '10')}"
-                          onchange="changeSimpleStake('${s.optionId}', this.value)"
-                          style="width:90px; background:#1c1e24; border:1px solid #323642; color:#fff; border-radius:8px; padding:5px 8px; text-align:right; font-weight:900;"
-                        />
-                      </div>
-                      <div class="quick-stake-grid">
-                        <button type="button" class="q-stake-btn" onclick="quickAddStake('simple','${s.optionId}',10,false)">+10€</button>
-                        <button type="button" class="q-stake-btn" onclick="quickAddStake('simple','${s.optionId}',25,false)">+25€</button>
-                        <button type="button" class="q-stake-btn" onclick="quickAddStake('simple','${s.optionId}',50,false)">+50€</button>
-                        <button type="button" class="q-stake-btn" onclick="quickAddStake('simple','${s.optionId}',100,false)">+100€</button>
-                        <button type="button" class="q-stake-btn" onclick="quickAddStake('simple','${s.optionId}',0,true)">All-in</button>
-                      </div>
-                    </div>
-                  ` : ''}
-                </div>
-              `).join('')}
-
-              ${(state.slipMode === 'combi' && count > 1) ? `
-                <div class="slip-selection-card">
-                  <div style="display:flex; justify-content:space-between; margin-bottom:6px; font-size:12px;">
-                    <span style="color:var(--text-muted);">Cuota Combinada:</span>
-                    <strong style="color:var(--gold-text); font-size:15px;">${fmtOdd(combiOdd)}</strong>
-                  </div>
-                  <div style="display:flex; justify-content:space-between; align-items:center;">
-                    <span style="font-size:12px; font-weight:700;">Importe Combi (€):</span>
-                    <input
-                      type="number"
-                      min="1"
-                      value="${esc(state.combiStake)}"
-                      onchange="changeCombiStake(this.value)"
-                      style="width:95px; background:#1c1e24; border:1px solid #323642; color:#fff; border-radius:8px; padding:5px 8px; text-align:right; font-weight:900;"
-                    />
-                  </div>
-                  <div class="quick-stake-grid">
-                    <button type="button" class="q-stake-btn" onclick="quickAddStake('combi',null,10,false)">+10€</button>
-                    <button type="button" class="q-stake-btn" onclick="quickAddStake('combi',null,25,false)">+25€</button>
-                    <button type="button" class="q-stake-btn" onclick="quickAddStake('combi',null,50,false)">+50€</button>
-                    <button type="button" class="q-stake-btn" onclick="quickAddStake('combi',null,100,false)">+100€</button>
-                    <button type="button" class="q-stake-btn" onclick="quickAddStake('combi',null,0,true)">All-in</button>
-                  </div>
-                </div>
-              ` : ''}
-
-              <div style="border-top:1px solid #23252c; padding-top:12px; margin-top:8px;">
-                <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;">
-                  <span style="color:var(--text-muted);">Total apostado:</span>
-                  <strong>${fmtEur(totalStake)}</strong>
-                </div>
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-                  <span style="font-size:13px; color:var(--text-muted);">Ganancia potencial:</span>
-                  <strong style="color:var(--green-wina); font-size:18px;">${fmtEur(totalWin)}</strong>
-                </div>
-
-                ${totalStake > bal ? `
-                  <div class="auth-err" style="text-align:center;">Saldo insuficiente (${fmtEur(bal)} disponibles)</div>
-                ` : ''}
-
-                <button
-                  onclick="confirmPlaceBet()"
-                  class="btn-wina-red"
-                  ${(totalStake <= 0 || totalStake > bal) ? 'disabled style="opacity:0.45;"' : ''}
-                >
-                  Confirmar Apuesta
-                </button>
-              </div>
-            </div>
-          </div>
-        `;
-      }
-
-      function renderProfileModal(user) {
-        if (!state.profileModalOpen) return '';
-        return `
-          <div class="modal-backdrop" onclick="if(event.target===this) openProfileModal(false)">
-            <div class="modal-sheet">
-              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-                <strong style="font-size:16px; font-weight:900;">👤 Mi Perfil WINAMALTA</strong>
-                <button onclick="openProfileModal(false)" style="background:#1c1e24;border:none;color:#fff;width:28px;height:28px;border-radius:50%;font-weight:900;cursor:pointer;">✕</button>
-              </div>
-              <div style="background:#0a0b0d; border:1px solid #23252c; border-radius:14px; padding:14px; margin-bottom:14px;">
-                <div style="font-size:18px; font-weight:900;">${esc(user.name)}</div>
-                <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">${esc(user.email || 'Modo acceso rápido')}</div>
-                <div style="margin-top:12px; padding-top:10px; border-top:1px solid #1c1e24; display:flex; justify-content:space-between; align-items:center;">
-                  <span style="font-size:12px; color:var(--text-muted);">Saldo disponible:</span>
-                  <strong style="font-size:18px; color:var(--gold-text);">${fmtEur(user.balance)}</strong>
-                </div>
-              </div>
-              <button onclick="logoutUser()" class="btn-wina-red">Cerrar Sesión / Cambiar Colega</button>
-            </div>
-          </div>
-        `;
-      }
-
-      function render() {
-        const root = document.getElementById('root');
-        if (!root) return;
-
-        const user = state.currentUserId ? state.players[state.currentUserId] : null;
-        if (!user) {
-          root.innerHTML = renderAuthView();
-          return;
-        }
-
-        let mainView = '';
-        if (state.dockTab === 'home') mainView = renderSportFeed(false);
-        else if (state.dockTab === 'search') mainView = renderSportFeed(true);
-        else if (state.dockTab === 'var') mainView = renderVarDictionaryView();
-        else if (state.dockTab === 'mybets') mainView = renderMyBetsView();
-        else if (state.dockTab === 'ranking') mainView = renderRankingView();
-        else if (state.dockTab === 'admin') mainView = renderAdminView();
-
-        const slipCount = state.slip.length;
-        const pendingBetsCount = state.bets.filter(b => b.playerId === user.id && b.status === 'pending').length;
-
-        root.innerHTML = `
-          <div class="app-shell">
-            <header class="top-header">
-              <div class="header-left">
-                <div class="w-isotipo" onclick="setTopMode('sport')">
-                  <span class="w-strike">W</span>
-                </div>
-                <div class="mode-switcher">
-                  <button class="mode-pill ${state.topMode === 'sport' ? 'active' : ''}" onclick="setTopMode('sport')">SPORT</button>
-                  <button class="mode-pill ${state.topMode === 'ranking' ? 'active' : ''}" onclick="setTopMode('ranking')">RANKING</button>
-                  <button class="mode-pill ${state.topMode === 'var' ? 'active' : ''}" onclick="setTopMode('var')">VAR</button>
-                </div>
-              </div>
-
-              <div class="header-right">
-                <div class="balance-capsule" onclick="openProfileModal(true)">
-                  <span class="plus-circle">+</span>
-                  <span class="balance-text">${fmtEur(user.balance)} 🪙</span>
-                </div>
-                <button class="profile-circle-btn" onclick="openProfileModal(true)" title="${esc(user.name)}">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <circle cx="12" cy="8" r="4"></circle>
-                    <path d="M4 20c1.5-4 14.5-4 16 0"></path>
-                  </svg>
-                </button>
-              </div>
-            </header>
-
-            <main>${mainView}</main>
-
-            ${slipCount > 0 ? `
-              <div class="slip-floating-bar" onclick="openSlipModal(true)">
-                <span>🎟️ Boleto (${slipCount} ${slipCount === 1 ? 'selección' : 'selecciones'})</span>
-                <span style="color:var(--gold-text);">Cuota ${fmtOdd(getCombiOdd())} →</span>
-              </div>
-            ` : ''}
-
-            <nav class="floating-bottom-dock">
-              <button class="dock-item ${state.dockTab === 'home' ? 'active' : ''}" onclick="setDockTab('home')" title="Inicio">
-                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/>
-                </svg>
-              </button>
-
-              <button class="dock-item ${state.dockTab === 'search' ? 'active' : ''}" onclick="setDockTab('search')" title="Buscar">
-                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <circle cx="11" cy="11" r="7"/>
-                  <line x1="20" y1="20" x2="16.2" y2="16.2"/>
-                </svg>
-              </button>
-
-              <button class="dock-item ${state.dockTab === 'var' ? 'active' : ''}" onclick="setDockTab('var')" title="Diccionario VAR">
-                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <circle cx="12" cy="12" r="9"/>
-                  <polygon points="10,8 16,12 10,16" fill="currentColor" stroke="none"/>
-                </svg>
-                <span class="dock-badge-red">6</span>
-              </button>
-
-              <button class="dock-item ${state.dockTab === 'mybets' ? 'active' : ''}" onclick="${slipCount > 0 ? 'openSlipModal(true)' : "setDockTab('mybets')"}" title="Mis Apuestas / Boleto">
-                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/>
-                  <line x1="9" y1="8" x2="15" y2="8"/>
-                  <line x1="9" y1="12" x2="15" y2="12"/>
-                </svg>
-                ${(slipCount > 0 || pendingBetsCount > 0) ? `<span class="dock-badge-red">${slipCount > 0 ? slipCount : pendingBetsCount}</span>` : ''}
-              </button>
-
-              <button class="dock-item ${state.dockTab === 'ranking' ? 'active' : ''}" onclick="setDockTab('ranking')" title="Ranking">
-                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M6 4h12v4a6 6 0 0 1-12 0V4z"/>
-                  <path d="M6 6H4a2 2 0 0 0 0 4h2"/>
-                  <path d="M18 6h2a2 2 0 0 1 0 4h-2"/>
-                  <line x1="12" y1="14" x2="12" y2="19"/>
-                  <line x1="8" y1="19" x2="16" y2="19"/>
-                </svg>
-              </button>
-
-              <button class="dock-item ${state.dockTab === 'admin' ? 'active' : ''}" onclick="setDockTab('admin')" title="Sala Admin">
-                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M12 3l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6l7-3z"/>
-                </svg>
-              </button>
-            </nav>
-
-            ${renderSlipModal(user)}
-            ${renderProfileModal(user)}
-          </div>
-        `;
-      }
-
-      loadDB();
-      render();
-      setTimeout(() => {
-        const splash = document.getElementById('splash-screen');
-        if (splash) splash.classList.add('hidden');
-      }, 1200);
-    })();
-  </script>
-</body>
-</html>
+      const stake = Number(document.getElementById("stakeInput").value);
+      if (!Number.isFinite(stake) || stake <= 0) {
+        alert("Introduce
