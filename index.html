@@ -6,14 +6,16 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="WINAMALTA" />
-  <title>WINAMALTA • Cuotas en Vivo</title>
+  <link rel="icon" type="image/png" href="icon.png" />
+  <link rel="apple-touch-icon" href="icon.png" />
+  <title>WINAMALTA • Especiales y Supercuota</title>
   <style>
     :root {
       --bg-base: #0b0b0d;
       --bg-surface: #131318;
-      --bg-card: #191920;
-      --bg-pill: #22222b;
-      --border-subtle: rgba(255, 255, 255, 0.08);
+      --bg-card: #191921;
+      --bg-pill: #23232e;
+      --border-subtle: rgba(255, 255, 255, 0.09);
       --text-main: #ffffff;
       --text-muted: #9ca3af;
       --red-wina: #e11d2e;
@@ -30,7 +32,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg-base);
       color: var(--text-main);
-      padding-bottom: 84px;
+      padding-bottom: 90px;
     }
 
     header {
@@ -40,8 +42,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 16px;
-      background: rgba(11, 11, 13, 0.92);
+      padding: 13px 16px;
+      background: rgba(11, 11, 13, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border-subtle);
     }
@@ -49,13 +51,21 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+    }
+
+    .brand-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      object-fit: cover;
+      border: 1px solid rgba(245, 184, 0, 0.45);
     }
 
     .brand-logo {
       font-weight: 950;
       font-style: italic;
-      font-size: 20px;
+      font-size: 19px;
       letter-spacing: -0.5px;
       color: #fff;
       background: linear-gradient(135deg, var(--red-wina), var(--red-wina-dark));
@@ -65,8 +75,8 @@
     }
 
     .sync-badge {
-      font-size: 11px;
-      font-weight: 700;
+      font-size: 10px;
+      font-weight: 800;
       padding: 4px 8px;
       border-radius: 999px;
       background: var(--bg-pill);
@@ -74,54 +84,332 @@
       border: 1px solid rgba(245, 184, 0, 0.25);
     }
 
-    .wallet-box {
-      text-align: right;
-    }
-
-    .wallet-label {
-      font-size: 10px;
-      color: var(--text-muted);
-      text-transform: uppercase;
-    }
-
-    .wallet-balance {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--gold-wina);
-    }
+    .wallet-box { text-align: right; }
+    .wallet-label { font-size: 10px; color: var(--text-muted); text-transform: uppercase; }
+    .wallet-balance { font-size: 16px; font-weight: 900; color: var(--gold-bright); }
 
     main {
       max-width: 640px;
       margin: 0 auto;
-      padding: 14px 14px 24px;
+      padding: 14px;
     }
 
-    .player-bar {
+    .auth-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(245, 184, 0, 0.28);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .auth-title {
+      font-size: 15px;
+      font-weight: 900;
+      margin: 0 0 4px;
+    }
+
+    .auth-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+      line-height: 1.35;
+    }
+
+    .auth-fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 480px) {
+      .auth-fields { grid-template-columns: 1fr; }
+    }
+
+    .auth-fields input {
+      width: 100%;
+      background: var(--bg-surface);
+      color: #fff;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+    }
+
+    .auth-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-auth-main {
+      flex: 1;
+      background: linear-gradient(180deg, var(--gold-bright), var(--gold-wina));
+      color: #0d0d10;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .btn-auth-sec {
+      background: var(--bg-pill);
+      color: #fff;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .session-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .top-controls {
       display: flex;
       gap: 8px;
       margin-bottom: 14px;
       align-items: center;
     }
 
-    .player-bar input, .player-bar select {
+    .top-controls input {
       flex: 1;
       background: var(--bg-surface);
-      color: var(--text-main);
+      color: #fff;
       border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+    }
+
+    .btn-admin {
+      background: var(--bg-pill);
+      color: var(--gold-bright);
+      border: 1px solid rgba(245, 184, 0, 0.35);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-admin.active {
+      background: var(--gold-wina);
+      color: #0d0d10;
+    }
+
+    /* === AVISO FLOTANTE DE NUEVA SUPERCUOTA === */
+    #superAlertBanner {
+      position: fixed;
+      top: 66px;
+      left: 50%;
+      transform: translate(-50%, -160%);
+      width: calc(100% - 24px);
+      max-width: 616px;
+      z-index: 9500;
+      background: linear-gradient(135deg, #1d1404 0%, #2a0b12 55%, #14141a 100%);
+      border: 2px solid var(--gold-bright);
+      border-radius: 16px;
+      padding: 12px 14px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.85), 0 0 28px rgba(245, 184, 0, 0.45);
+      transition: transform 0.35s cubic-bezier(0.22, 1.35, 0.36, 1), opacity 0.25s ease;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #superAlertBanner.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .super-alert-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .super-alert-pill {
+      font-size: 10px;
+      font-weight: 950;
+      font-style: italic;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      background: var(--gold-bright);
+      color: #0b0b0d;
+      padding: 3px 8px;
+      border-radius: 999px;
+      transform: skewX(-8deg);
+    }
+
+    .super-alert-close {
+      background: transparent;
+      border: none;
+      color: #d1d5db;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 0 4px;
+    }
+
+    .super-alert-msg {
+      font-size: 14px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.3;
+    }
+
+    .super-alert-odd {
+      color: var(--gold-bright);
+      font-style: italic;
+      font-weight: 950;
+    }
+
+    /* === GRAN SUPERCUOTA DESTACADA === */
+    .super-card {
+      background: linear-gradient(155deg, rgba(225, 29, 46, 0.28) 0%, #191923 55%, #111116 100%);
+      border: 2px solid var(--gold-wina);
+      border-radius: 18px;
+      padding: 15px;
+      margin-bottom: 14px;
+      box-shadow: 0 0 28px rgba(245, 184, 0, 0.2);
+      animation: superPulse 2.4s infinite ease-in-out;
+    }
+
+    @keyframes superPulse {
+      0%, 100% { box-shadow: 0 0 20px rgba(245, 184, 0, 0.18); }
+      50% { box-shadow: 0 0 34px rgba(245, 184, 0, 0.42); }
+    }
+
+    .super-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .super-badge {
+      font-size: 11px;
+      font-weight: 950;
+      font-style: italic;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: #0d0d10;
+      background: linear-gradient(180deg, var(--gold-bright), var(--gold-wina));
+      padding: 4px 10px;
+      border-radius: 999px;
+      transform: skewX(-8deg);
+    }
+
+    .super-title {
+      font-size: 18px;
+      font-weight: 900;
+      margin: 0 0 10px;
+      line-height: 1.25;
+    }
+
+    .super-btn {
+      width: 100%;
+      background: linear-gradient(90deg, var(--red-wina), #b91c2c 60%, var(--gold-wina));
+      border: 1px solid rgba(255, 212, 59, 0.65);
+      border-radius: 13px;
+      padding: 13px 14px;
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 900;
+    }
+
+    .super-btn.selected {
+      outline: 3px solid var(--gold-bright);
+    }
+
+    .super-odd {
+      font-size: 22px;
+      font-weight: 950;
+      font-style: italic;
+      color: var(--gold-bright);
+      background: rgba(11, 11, 13, 0.78);
+      padding: 4px 10px;
+      border-radius: 9px;
+    }
+
+    .admin-super-box {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(245, 184, 0, 0.4);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .admin-super-box input {
+      width: 100%;
+      background: var(--bg-base);
+      color: #fff;
+      border: 1px solid rgba(245, 184, 0, 0.45);
       border-radius: 10px;
       padding: 9px 11px;
       font-size: 14px;
     }
 
-    .card {
+    .admin-super-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .admin-super-actions input {
+      width: 105px;
+      color: var(--gold-bright);
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .btn-save-super {
+      flex: 1;
+      background: var(--gold-wina);
+      color: #0d0d10;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-weight: 900;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .btn-clear-super {
+      background: var(--bg-pill);
+      color: #fca5a5;
+      border: 1px solid rgba(252, 165, 165, 0.3);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-weight: 800;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .market-card {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: 16px;
       padding: 14px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
-    .card-header {
+    .market-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -129,105 +417,131 @@
       margin-bottom: 10px;
     }
 
-    .event-title {
-      font-weight: 800;
+    .market-title {
       font-size: 16px;
+      font-weight: 850;
       margin: 0;
     }
 
-    .odds-grid {
+    .market-tag {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--gold-wina);
+      background: rgba(245, 184, 0, 0.12);
+      padding: 4px 8px;
+      border-radius: 999px;
+    }
+
+    .odds-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      grid-template-columns: 1fr 1fr;
       gap: 8px;
-      margin-top: 10px;
     }
 
     .odd-btn {
       background: var(--bg-pill);
       border: 1px solid var(--border-subtle);
       border-radius: 12px;
-      padding: 10px 8px;
-      color: var(--text-main);
+      padding: 11px 10px;
+      color: #fff;
       cursor: pointer;
       display: flex;
-      flex-direction: column;
+      justify-content: space-between;
       align-items: center;
-      gap: 4px;
       transition: transform 0.1s ease, border-color 0.15s ease;
     }
 
-    .odd-btn:active { transform: scale(0.97); }
+    .odd-btn:active { transform: scale(0.98); }
+
     .odd-btn.selected {
-      border-color: var(--gold-wina);
-      background: rgba(245, 184, 0, 0.14);
+      border-color: var(--gold-bright);
+      background: rgba(245, 184, 0, 0.16);
+      box-shadow: 0 0 0 1px rgba(245, 184, 0, 0.35);
     }
 
-    .odd-name { font-size: 12px; color: var(--text-muted); font-weight: 600; }
-    .odd-val { font-size: 17px; font-weight: 900; color: var(--gold-bright); }
+    .odd-pick-label { font-size: 14px; font-weight: 700; color: #e5e7eb; }
+    .odd-number { font-size: 17px; font-weight: 950; color: var(--gold-bright); }
 
-    .admin-row {
-      display: flex;
-      flex-wrap: wrap;
+    .edit-odds-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 8px;
       margin-top: 12px;
       padding-top: 12px;
-      border-top: 1px dashed var(--border-subtle);
+      border-top: 1px dashed rgba(245, 184, 0, 0.3);
     }
 
-    .admin-odd-item {
+    .edit-field {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 6px;
       background: var(--bg-surface);
-      padding: 6px 8px;
+      padding: 7px 9px;
       border-radius: 10px;
       font-size: 12px;
+      color: var(--text-muted);
     }
 
-    .admin-odd-item input {
-      width: 64px;
+    .edit-field input {
+      width: 68px;
       background: var(--bg-base);
       color: var(--gold-bright);
-      border: 1px solid rgba(245, 184, 0, 0.35);
-      border-radius: 7px;
-      padding: 4px 6px;
-      font-weight: 800;
+      border: 1px solid rgba(245, 184, 0, 0.45);
+      border-radius: 8px;
+      padding: 5px 6px;
+      font-size: 14px;
+      font-weight: 900;
       text-align: center;
     }
 
-    .btn-primary {
-      background: linear-gradient(180deg, var(--red-wina), var(--red-wina-dark));
-      color: #fff;
-      border: none;
-      border-radius: 12px;
-      padding: 11px 14px;
-      font-weight: 800;
-      font-size: 14px;
-      cursor: pointer;
-      width: 100%;
+    .ticket-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(225, 29, 46, 0.35);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .ticket-row {
+      display: flex;
+      gap: 8px;
       margin-top: 10px;
     }
 
-    .btn-small {
-      background: var(--bg-pill);
+    .ticket-row input {
+      width: 115px;
+      background: var(--bg-surface);
       color: #fff;
       border: 1px solid var(--border-subtle);
-      border-radius: 9px;
-      padding: 6px 10px;
-      font-size: 12px;
-      font-weight: 700;
+      border-radius: 11px;
+      padding: 11px;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .btn-bet {
+      flex: 1;
+      background: linear-gradient(180deg, var(--red-wina), var(--red-wina-dark));
+      color: #fff;
+      border: none;
+      border-radius: 11px;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
       cursor: pointer;
     }
 
-    .btn-win {
-      background: var(--green-ok);
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
+    .btn-bet:active { transform: scale(0.98); }
+
+    .bets-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 14px;
     }
 
     .bet-item {
@@ -242,6 +556,23 @@
 
     .bet-item:last-child { border-bottom: none; }
 
+    .btn-win {
+      background: var(--green-ok);
+      color: #fff;
+      border: none;
+      border-radius: 9px;
+      padding: 7px 11px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .badge-won {
+      color: var(--gold-bright);
+      font-weight: 900;
+      font-size: 12px;
+    }
+
     /* === WINAMALTA BIG WIN OVERLAY === */
     #winaWinOverlay {
       position: fixed;
@@ -251,14 +582,14 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background: radial-gradient(circle at center, rgba(225, 29, 46, 0.92) 0%, rgba(11, 11, 13, 0.97) 72%);
+      background: radial-gradient(circle at center, rgba(225, 29, 46, 0.93) 0%, rgba(11, 11, 13, 0.97) 72%);
       backdrop-filter: blur(8px);
       overflow: hidden;
     }
 
     #winaWinOverlay.active {
       display: flex;
-      animation: winaFadeIn 0.22s ease-out forwards;
+      animation: winaFadeIn 0.2s ease-out forwards;
     }
 
     .wina-win-card {
@@ -301,8 +632,8 @@
     }
 
     .wina-win-amount {
-      font-size: clamp(32px, 10vw, 46px);
-      font-weight: 900;
+      font-size: clamp(34px, 10.5vw, 48px);
+      font-weight: 950;
       color: var(--gold-bright);
       text-shadow: 0 0 22px rgba(245, 184, 0, 0.55);
       margin: 6px 0 14px;
@@ -360,8 +691,9 @@
 <body>
   <header>
     <div class="brand">
+      <img src="icon.png" alt="WINAMALTA" class="brand-icon" onerror="this.style.display='none'" />
       <span class="brand-logo">WINAMALTA</span>
-      <span id="syncBadge" class="sync-badge">LOCAL (SIN NUBE)</span>
+      <span id="syncBadge" class="sync-badge">LOCAL</span>
     </div>
     <div class="wallet-box">
       <div class="wallet-label">Tu saldo</div>
@@ -369,28 +701,38 @@
     </div>
   </header>
 
+  <div id="superAlertBanner" role="status" aria-live="polite">
+    <div class="super-alert-top">
+      <span class="super-alert-pill">¡NUEVA SUPERCUOTA LANZADA!</span>
+      <button type="button" class="super-alert-close" onclick="hideSuperAlert()" aria-label="Cerrar aviso">✕</button>
+    </div>
+    <div id="superAlertMsg" class="super-alert-msg"></div>
+  </div>
+
   <main>
-    <div class="player-bar">
+    <div id="authSection" class="auth-card"></div>
+
+    <div class="top-controls">
       <input id="playerNameInput" type="text" placeholder="Tu nombre (ej. Borja)" />
-      <button class="btn-small" onclick="toggleAdmin()">
-        <span id="adminToggleLabel">Modo Casa: OFF</span>
-      </button>
+      <button id="adminBtn" class="btn-admin" onclick="toggleAdmin()">Cambiar cuotas</button>
     </div>
 
-    <div id="eventsContainer"></div>
+    <div id="superQuotaContainer"></div>
+    <div id="marketsContainer"></div>
 
-    <div class="card">
-      <div class="card-header">
-        <h2 class="event-title">Ticket rápido</h2>
-        <span id="selectedPickLabel" style="font-size:12px;color:var(--text-muted);">Elige una cuota</span>
+    <div class="ticket-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong style="font-size:15px;">Tu apuesta</strong>
+        <span id="selectedPickText" style="font-size:12px;color:var(--gold-bright);font-weight:700;">Toca una cuota arriba</span>
       </div>
-      <input id="stakeInput" type="number" min="1" step="1" value="25"
-        style="width:100%;padding:10px;border-radius:10px;background:var(--bg-surface);color:#fff;border:1px solid var(--border-subtle);font-size:15px;" />
-      <button class="btn-primary" onclick="placeBet()">Apostar ahora</button>
+      <div class="ticket-row">
+        <input id="stakeInput" type="number" min="1" step="1" value="20" />
+        <button class="btn-bet" onclick="placeBet()">Meter apuesta</button>
+      </div>
     </div>
 
-    <div class="card">
-      <h2 class="event-title" style="margin-bottom:8px;">Apuestas del grupo</h2>
+    <div class="bets-card">
+      <strong style="font-size:15px;display:block;margin-bottom:6px;">Apuestas y cobros</strong>
       <div id="betsContainer"></div>
     </div>
   </main>
@@ -408,13 +750,10 @@
   </div>
 
   <script>
-    // =========================================================================
-    // 1. CONFIGURACIÓN DE TIEMPO REAL (FIREBASE REALTIME DATABASE)
-    // Sustituye databaseURL por la URL de tu base de datos de Firebase cuando la crees.
+    // Pega aquí tu URL de Firebase Realtime Database para sincronizar a los 10 en vivo:
     // Ejemplo: "https://winamalta-xxxx-default-rtdb.europe-west1.firebasedatabase.app"
-    // =========================================================================
     const FIREBASE_DB_URL = "";
-    const ADMIN_PIN = "1234"; // Cambia este PIN si quieres proteger el cambio de cuotas
+    const ADMIN_PIN = "1234";
 
     const FRASES_GRACIA = [
       "Hoy paga las rondas el banco de WINAMALTA. El resto a mirar.",
@@ -425,112 +764,225 @@
       "Que alguien avise a los demás que hoy se cobra con intereses."
     ];
 
-    const DEFAULT_STATE = {
-      events: [
-        {
-          id: "ev1",
-          title: "Próximo reto del grupo • Resultado",
-          options: [
-            { id: "o1", label: "Opción A", odd: 1.85 },
-            { id: "o2", label: "Empate / X", odd: 3.20 },
-            { id: "o3", label: "Opción B", odd: 2.10 }
-          ]
-        }
-      ],
-      bets: []
-    };
+    const INITIAL_MARKETS = [
+      { id: "asistencia_gol", title: "Asistencia más gol", yesOdd: 3.50, noOdd: 1.25 },
+      { id: "asistencias", title: "Asistencias", yesOdd: 2.60, noOdd: 1.45 },
+      { id: "mvp_noche", title: "MVP de la noche", yesOdd: 4.00, noOdd: 1.20 },
+      { id: "tarjetas_amarillas", title: "Tarjetas amarillas", yesOdd: 1.90, noOdd: 1.85 },
+      { id: "tarjetas_rojas", title: "Tarjetas rojas", yesOdd: 5.50, noOdd: 1.12 },
+      { id: "remates_puerta", title: "Remates a puerta", yesOdd: 1.75, noOdd: 1.95 },
+      { id: "goles", title: "Goles", yesOdd: 2.15, noOdd: 1.65 },
+      { id: "remates_normales", title: "Remates normales", yesOdd: 1.60, noOdd: 2.20 }
+    ];
 
-    let state = loadLocalState();
-    let userBalance = Number(localStorage.getItem("wina_balance") || 1000);
+    function getDefaultState() {
+      return {
+        superQuota: {
+          active: false,
+          label: "",
+          odd: 7.50,
+          alertId: ""
+        },
+        markets: INITIAL_MARKETS.map((m) => ({ ...m })),
+        bets: [],
+        users: {}
+      };
+    }
+
+    let state = loadState();
+    let currentEmail = localStorage.getItem("wina_session_email") || "";
+    let balance = Number(localStorage.getItem("wina_balance") || 1000);
     let playerName = localStorage.getItem("wina_player") || "Jugador";
     let adminMode = false;
-    let selectedSelection = null;
+    let selectedPick = null;
     let winaAutoCloseTimer = null;
+    let superAlertTimer = null;
+    let lastSeenSuperAlertId = localStorage.getItem("wina_last_super_alert") || "";
 
-    document.getElementById("playerNameInput").value = playerName;
-    document.getElementById("playerNameInput").addEventListener("input", (e) => {
-      playerName = e.target.value.trim() || "Jugador";
+    const nameInput = document.getElementById("playerNameInput");
+    nameInput.value = playerName;
+    nameInput.addEventListener("input", () => {
+      playerName = nameInput.value.trim() || "Jugador";
       localStorage.setItem("wina_player", playerName);
+      if (currentEmail && state.users[currentEmail]) {
+        state.users[currentEmail].name = playerName;
+        pushCloud();
+      }
     });
 
-    function loadLocalState() {
+    function loadState() {
       try {
-        const raw = localStorage.getItem("wina_shared_state");
-        return raw ? JSON.parse(raw) : structuredClone(DEFAULT_STATE);
+        const raw = localStorage.getItem("wina_state_v6");
+        if (!raw) return getDefaultState();
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed.markets) || !parsed.markets.length) return getDefaultState();
+        return {
+          superQuota: parsed.superQuota || { active: false, label: "", odd: 7.50, alertId: "" },
+          markets: parsed.markets,
+          bets: Array.isArray(parsed.bets) ? parsed.bets : [],
+          users: parsed.users && typeof parsed.users === "object" ? parsed.users : {}
+        };
       } catch {
-        return structuredClone(DEFAULT_STATE);
+        return getDefaultState();
       }
     }
 
-    function saveLocalState() {
-      localStorage.setItem("wina_shared_state", JSON.stringify(state));
-      localStorage.setItem("wina_balance", String(userBalance));
+    function saveLocal() {
+      if (currentEmail && state.users[currentEmail]) {
+        state.users[currentEmail].balance = balance;
+        state.users[currentEmail].name = playerName;
+      }
+      localStorage.setItem("wina_state_v6", JSON.stringify(state));
+      localStorage.setItem("wina_balance", String(balance));
     }
 
-    // Sincronización en tiempo real vía Firebase REST / EventSource (sin librerías extra)
-    function initRealtimeSync() {
-      const badge = document.getElementById("syncBadge");
-      if (!FIREBASE_DB_URL) {
-        badge.textContent = "MODO LOCAL";
+    async function hashPass(text) {
+      const data = new TextEncoder().encode(text);
+      const buf = await crypto.subtle.digest("SHA-256", data);
+      return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    async function handleAuthSubmit(mode) {
+      const emailEl = document.getElementById("authEmailInput");
+      const passEl = document.getElementById("authPassInput");
+      const email = (emailEl ? emailEl.value : "").trim().toLowerCase();
+      const pass = passEl ? passEl.value : "";
+
+      if (!email || !email.includes("@") || pass.length < 4) {
+        alert("Pon un correo válido y una contraseña de al menos 4 caracteres.");
         return;
       }
 
-      const cleanUrl = FIREBASE_DB_URL.replace(/\/+$/, "");
-      const streamUrl = `${cleanUrl}/winamalta.json`;
+      const passHash = await hashPass(pass);
+      const existing = state.users[email];
 
-      const fetchLatest = async () => {
-        try {
-          const res = await fetch(streamUrl, { cache: "no-store" });
-          if (!res.ok) return;
-          const data = await res.json();
-          if (data && data.events) {
-            state = { events: data.events, bets: data.bets || [] };
-            saveLocalState();
-            renderAll();
-            badge.textContent = "EN VIVO ●";
-          }
-        } catch {
-          badge.textContent = "RECONECTANDO...";
+      if (mode === "register") {
+        if (existing) {
+          alert("Ese correo ya está registrado. Pulsa Entrar.");
+          return;
         }
-      };
+        const defaultNick = email.split("@")[0];
+        state.users[email] = {
+          email,
+          name: playerName !== "Jugador" ? playerName : defaultNick,
+          passHash,
+          balance: 1000
+        };
+        currentEmail = email;
+        playerName = state.users[email].name;
+        balance = 1000;
+      } else {
+        if (!existing || existing.passHash !== passHash) {
+          alert("Correo o contraseña incorrectos.");
+          return;
+        }
+        currentEmail = email;
+        playerName = existing.name || email.split("@")[0];
+        balance = Number(existing.balance ?? balance);
+      }
 
-      fetchLatest();
-
-      const es = new EventSource(streamUrl);
-      es.addEventListener("put", (ev) => {
-        try {
-          const payload = JSON.parse(ev.data);
-          if (payload.path === "/" && payload.data && payload.data.events) {
-            state = { events: payload.data.events, bets: payload.data.bets || [] };
-            saveLocalState();
-            renderAll();
-            badge.textContent = "EN VIVO ●";
-          } else {
-            fetchLatest();
-          }
-        } catch {}
-      });
-      es.addEventListener("patch", fetchLatest);
-      es.onerror = () => {
-        badge.textContent = "POLLING ACTIVO";
-      };
-      setInterval(fetchLatest, 2500);
+      localStorage.setItem("wina_session_email", currentEmail);
+      localStorage.setItem("wina_player", playerName);
+      nameInput.value = playerName;
+      saveLocal();
+      renderAll();
+      await pushCloud();
     }
 
-    async function pushStateToCloud() {
-      saveLocalState();
+    function logoutUser() {
+      currentEmail = "";
+      localStorage.removeItem("wina_session_email");
+      renderAll();
+    }
+
+    function checkNewSuperQuotaAlert() {
+      const sq = state.superQuota;
+      if (!sq || !sq.active || !sq.label || !sq.alertId) return;
+      if (sq.alertId === lastSeenSuperAlertId) return;
+
+      lastSeenSuperAlertId = sq.alertId;
+      localStorage.setItem("wina_last_super_alert", lastSeenSuperAlertId);
+      showSuperAlert(sq.label, sq.odd);
+    }
+
+    function showSuperAlert(label, odd) {
+      const banner = document.getElementById("superAlertBanner");
+      const msg = document.getElementById("superAlertMsg");
+      if (!banner || !msg) return;
+
+      msg.innerHTML = `${escapeHtml(label)} <span class="super-alert-odd">@ ${Number(odd).toFixed(2)}</span>`;
+      banner.classList.add("show");
+      if (navigator.vibrate) navigator.vibrate([100, 60, 100]);
+
+      clearTimeout(superAlertTimer);
+      superAlertTimer = setTimeout(() => hideSuperAlert(), 7000);
+    }
+
+    function hideSuperAlert() {
+      const banner = document.getElementById("superAlertBanner");
+      if (banner) banner.classList.remove("show");
+      clearTimeout(superAlertTimer);
+    }
+
+    async function pushCloud() {
+      saveLocal();
       if (!FIREBASE_DB_URL) return;
-      const cleanUrl = FIREBASE_DB_URL.replace(/\/+$/, "");
-      await fetch(`${cleanUrl}/winamalta.json`, {
+      const base = FIREBASE_DB_URL.replace(/\/+$/, "");
+      await fetch(`${base}/winamalta_v6.json`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(state)
       });
     }
 
+    function initCloud() {
+      const badge = document.getElementById("syncBadge");
+      if (!FIREBASE_DB_URL) {
+        badge.textContent = "LOCAL";
+        return;
+      }
+      const base = FIREBASE_DB_URL.replace(/\/+$/, "");
+      const url = `${base}/winamalta_v6.json`;
+
+      const pull = async () => {
+        try {
+          const res = await fetch(url, { cache: "no-store" });
+          if (!res.ok) return;
+          const data = await res.json();
+          if (data && Array.isArray(data.markets)) {
+            state = {
+              superQuota: data.superQuota || { active: false, label: "", odd: 7.50, alertId: "" },
+              markets: data.markets,
+              bets: Array.isArray(data.bets) ? data.bets : [],
+              users: data.users && typeof data.users === "object" ? data.users : {}
+            };
+            if (currentEmail && state.users[currentEmail]) {
+              balance = Number(state.users[currentEmail].balance ?? balance);
+              if (state.users[currentEmail].name) {
+                playerName = state.users[currentEmail].name;
+                nameInput.value = playerName;
+              }
+            }
+            saveLocal();
+            renderAll();
+            checkNewSuperQuotaAlert();
+            badge.textContent = "EN VIVO ●";
+          }
+        } catch {
+          badge.textContent = "RECONECTANDO";
+        }
+      };
+
+      pull();
+      const es = new EventSource(url);
+      es.addEventListener("put", pull);
+      es.addEventListener("patch", pull);
+      setInterval(pull, 2500);
+    }
+
     function toggleAdmin() {
       if (!adminMode) {
-        const pin = prompt("Introduce el PIN de la casa:");
+        const pin = prompt("PIN para cambiar cuotas:");
         if (pin !== ADMIN_PIN) {
           alert("PIN incorrecto.");
           return;
@@ -539,33 +991,363 @@
       } else {
         adminMode = false;
       }
-      document.getElementById("adminToggleLabel").textContent = `Modo Casa: ${adminMode ? "ON" : "OFF"}`;
-      renderEvents();
+      const btn = document.getElementById("adminBtn");
+      btn.textContent = adminMode ? "Listo (Salir)" : "Cambiar cuotas";
+      btn.classList.toggle("active", adminMode);
+      renderSuperQuota();
+      renderMarkets();
     }
 
-    async function updateOdd(eventId, optionId, newOddValue) {
-      const parsed = parseFloat(String(newOddValue).replace(",", "."));
-      if (!Number.isFinite(parsed) || parsed < 1.01) return;
-      const ev = state.events.find((x) => x.id === eventId);
-      if (!ev) return;
-      const opt = ev.options.find((o) => o.id === optionId);
-      if (!opt) return;
-      opt.odd = Number(parsed.toFixed(2));
+    async function publishSuperQuota() {
+      const labelEl = document.getElementById("superLabelInput");
+      const oddEl = document.getElementById("superOddInput");
+      const label = (labelEl ? labelEl.value : "").trim();
+      const odd = parseFloat(String(oddEl ? oddEl.value : "").replace(",", "."));
+
+      if (!label) {
+        alert("Escribe qué es la Gran Supercuota.");
+        return;
+      }
+      if (!Number.isFinite(odd) || odd < 1.01) {
+        alert("Pon una cuota válida (mayor de 1.01).");
+        return;
+      }
+
+      const newAlertId = "sq_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
+      lastSeenSuperAlertId = newAlertId;
+      localStorage.setItem("wina_last_super_alert", newAlertId);
+
+      state.superQuota = {
+        active: true,
+        label,
+        odd: Number(odd.toFixed(2)),
+        alertId: newAlertId
+      };
+
+      if (selectedPick && selectedPick.marketId === "superquota") {
+        selectedPick.title = `SUPERCUOTA: ${label}`;
+        selectedPick.odd = state.superQuota.odd;
+      }
+
       renderAll();
-      await pushStateToCloud();
+      await pushCloud();
     }
 
-    function selectOdd(eventId, optionId, eventTitle, optionLabel, odd) {
-      selectedSelection = { eventId, optionId, eventTitle, optionLabel, odd };
-      document.getElementById("selectedPickLabel").textContent = `${optionLabel} @ ${odd.toFixed(2)}`;
-      renderEvents();
+    async function clearSuperQuota() {
+      state.superQuota = { active: false, label: "", odd: 7.50, alertId: "" };
+      if (selectedPick && selectedPick.marketId === "superquota") {
+        selectedPick = null;
+        document.getElementById("selectedPickText").textContent = "Toca una cuota arriba";
+      }
+      renderAll();
+      await pushCloud();
+    }
+
+    async function setOdd(marketId, side, rawValue) {
+      const num = parseFloat(String(rawValue).replace(",", "."));
+      if (!Number.isFinite(num) || num < 1.01) return;
+      const m = state.markets.find((x) => x.id === marketId);
+      if (!m) return;
+      if (side === "yes") m.yesOdd = Number(num.toFixed(2));
+      if (side === "no") m.noOdd = Number(num.toFixed(2));
+
+      if (selectedPick && selectedPick.marketId === marketId && selectedPick.side === side) {
+        selectedPick.odd = side === "yes" ? m.yesOdd : m.noOdd;
+      }
+
+      renderAll();
+      await pushCloud();
+    }
+
+    function chooseSuperPick() {
+      if (!state.superQuota || !state.superQuota.active || !state.superQuota.label) return;
+      const title = `SUPERCUOTA: ${state.superQuota.label}`;
+      const odd = Number(state.superQuota.odd);
+      selectedPick = { marketId: "superquota", side: "super", title, pickLabel: "SÍ", odd };
+      document.getElementById("selectedPickText").textContent = `${title} @ ${odd.toFixed(2)}`;
+      renderSuperQuota();
+      renderMarkets();
+    }
+
+    function choosePick(marketId, side) {
+      const m = state.markets.find((x) => x.id === marketId);
+      if (!m) return;
+      const odd = side === "yes" ? m.yesOdd : m.noOdd;
+      const pickLabel = side === "yes" ? "Sí" : "No";
+      selectedPick = { marketId, side, title: m.title, pickLabel, odd };
+      document.getElementById("selectedPickText").textContent = `${m.title} • ${pickLabel} @ ${odd.toFixed(2)}`;
+      renderSuperQuota();
+      renderMarkets();
     }
 
     async function placeBet() {
-      if (!selectedSelection) {
-        alert("Primero toca una cuota para elegir pronóstico.");
+      if (!selectedPick) {
+        alert("Primero toca una cuota para elegir.");
         return;
       }
       const stake = Number(document.getElementById("stakeInput").value);
       if (!Number.isFinite(stake) || stake <= 0) {
-        alert("Introduce
+        alert("Pon una cantidad mayor que 0.");
+        return;
+      }
+      if (stake > balance) {
+        alert("No tienes suficiente saldo.");
+        return;
+      }
+
+      let currentOdd = selectedPick.odd;
+      let currentTitle = selectedPick.title;
+      if (selectedPick.marketId === "superquota" && state.superQuota && state.superQuota.active) {
+        currentOdd = Number(state.superQuota.odd);
+        currentTitle = `SUPERCUOTA: ${state.superQuota.label}`;
+      } else {
+        const m = state.markets.find((x) => x.id === selectedPick.marketId);
+        if (m) currentOdd = selectedPick.side === "yes" ? m.yesOdd : m.noOdd;
+      }
+
+      const potentialWin = Number((stake * currentOdd).toFixed(2));
+
+      balance = Number((balance - stake).toFixed(2));
+      state.bets.unshift({
+        id: "b_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        player: playerName,
+        ownerEmail: currentEmail || "",
+        marketTitle: currentTitle,
+        pickLabel: selectedPick.pickLabel,
+        stake,
+        odd: currentOdd,
+        potentialWin,
+        status: "open"
+      });
+
+      saveLocal();
+      renderAll();
+      await pushCloud();
+    }
+
+    async function winBet(betId) {
+      const bet = state.bets.find((b) => b.id === betId);
+      if (!bet || bet.status === "won") return;
+      bet.status = "won";
+
+      if (bet.ownerEmail && state.users[bet.ownerEmail]) {
+        state.users[bet.ownerEmail].balance = Number(
+          ((state.users[bet.ownerEmail].balance ?? 1000) + bet.potentialWin).toFixed(2)
+        );
+        if (bet.ownerEmail === currentEmail) {
+          balance = state.users[bet.ownerEmail].balance;
+        }
+      } else if (!bet.ownerEmail && bet.player === playerName) {
+        balance = Number((balance + bet.potentialWin).toFixed(2));
+      }
+
+      saveLocal();
+      renderAll();
+      await pushCloud();
+
+      lanzarCelebracionWinamax(bet.potentialWin);
+    }
+
+    function fmtEur(v) {
+      return `${Number(v || 0).toFixed(2).replace(".", ",")} €`;
+    }
+
+    function escapeAttr(str) {
+      return String(str || "").replace(/"/g, "&quot;");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function renderAll() {
+      document.getElementById("balanceDisplay").textContent = fmtEur(balance);
+      renderAuth();
+      renderSuperQuota();
+      renderMarkets();
+      renderBets();
+    }
+
+    function renderAuth() {
+      const el = document.getElementById("authSection");
+      if (!el) return;
+
+      if (currentEmail) {
+        el.innerHTML = `
+          <div class="session-bar">
+            <div>
+              <div style="font-size:11px;color:var(--text-muted);">Cuenta activa (Face ID listo)</div>
+              <strong>${escapeHtml(currentEmail)}</strong>
+            </div>
+            <button type="button" class="btn-auth-sec" onclick="logoutUser()">Salir</button>
+          </div>
+        `;
+        return;
+      }
+
+      el.innerHTML = `
+        <h2 class="auth-title">Cuenta con correo, contraseña y Face ID</h2>
+        <p class="auth-sub">Regístrate o entra y guarda la contraseña en tu iPhone para iniciar sesión con Face ID.</p>
+        <form onsubmit="event.preventDefault(); handleAuthSubmit('login');">
+          <div class="auth-fields">
+            <input id="authEmailInput" type="email" autocomplete="username email" placeholder="correo@ejemplo.com" required />
+            <input id="authPassInput" type="password" autocomplete="current-password" placeholder="Contraseña" required />
+          </div>
+          <div class="auth-actions">
+            <button type="submit" class="btn-auth-main">Entrar con Face ID</button>
+            <button type="button" class="btn-auth-sec" onclick="handleAuthSubmit('register')">Registrarse</button>
+          </div>
+        </form>
+      `;
+    }
+
+    function renderSuperQuota() {
+      const el = document.getElementById("superQuotaContainer");
+      const sq = state.superQuota || { active: false, label: "", odd: 7.50 };
+      const isSel = selectedPick && selectedPick.marketId === "superquota";
+
+      if (!sq.active && !adminMode) {
+        el.innerHTML = "";
+        return;
+      }
+
+      el.innerHTML = `
+        <div class="super-card">
+          <div class="super-header">
+            <span class="super-badge">GRAN SUPERCUOTA</span>
+            <span style="font-size:11px;font-weight:800;color:var(--gold-bright);">
+              ${sq.active ? "ACTIVA AHORA" : "APAGADA"}
+            </span>
+          </div>
+          ${sq.active ? `
+            <p class="super-title">${escapeHtml(sq.label)}</p>
+            <button type="button" class="super-btn ${isSel ? "selected" : ""}" onclick="chooseSuperPick()">
+              <span>APOSTAR A LA SUPERCUOTA</span>
+              <span class="super-odd">${Number(sq.odd).toFixed(2)}</span>
+            </button>
+          ` : `
+            <p class="super-title" style="color:var(--text-muted);font-size:14px;">
+              Ahora mismo no hay ninguna supercuota lanzada al grupo.
+            </p>
+          `}
+          ${adminMode ? `
+            <div class="admin-super-box">
+              <input id="superLabelInput" type="text" placeholder="Pon lo que quieras (ej. Gol de chilena)" value="${escapeAttr(sq.label)}" />
+              <div class="admin-super-actions">
+                <input id="superOddInput" type="number" step="0.1" min="1.01" value="${sq.odd}" />
+                <button type="button" class="btn-save-super" onclick="publishSuperQuota()">Lanzar a todos</button>
+                <button type="button" class="btn-clear-super" onclick="clearSuperQuota()">Quitar</button>
+              </div>
+            </div>
+          ` : ""}
+        </div>
+      `;
+    }
+
+    function renderMarkets() {
+      const el = document.getElementById("marketsContainer");
+      el.innerHTML = state.markets.map((m) => {
+        const selYes = selectedPick && selectedPick.marketId === m.id && selectedPick.side === "yes";
+        const selNo = selectedPick && selectedPick.marketId === m.id && selectedPick.side === "no";
+        return `
+          <div class="market-card">
+            <div class="market-top">
+              <h2 class="market-title">${m.title}</h2>
+              <span class="market-tag">WINAMALTA</span>
+            </div>
+            <div class="odds-row">
+              <button type="button" class="odd-btn ${selYes ? "selected" : ""}" onclick="choosePick('${m.id}', 'yes')">
+                <span class="odd-pick-label">Sí</span>
+                <span class="odd-number">${Number(m.yesOdd).toFixed(2)}</span>
+              </button>
+              <button type="button" class="odd-btn ${selNo ? "selected" : ""}" onclick="choosePick('${m.id}', 'no')">
+                <span class="odd-pick-label">No</span>
+                <span class="odd-number">${Number(m.noOdd).toFixed(2)}</span>
+              </button>
+            </div>
+            ${adminMode ? `
+              <div class="edit-odds-box">
+                <label class="edit-field">
+                  <span>Cuota Sí</span>
+                  <input type="number" step="0.05" min="1.01" value="${m.yesOdd}" onchange="setOdd('${m.id}', 'yes', this.value)" />
+                </label>
+                <label class="edit-field">
+                  <span>Cuota No</span>
+                  <input type="number" step="0.05" min="1.01" value="${m.noOdd}" onchange="setOdd('${m.id}', 'no', this.value)" />
+                </label>
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderBets() {
+      const el = document.getElementById("betsContainer");
+      if (!state.bets.length) {
+        el.innerHTML = `<div style="color:var(--text-muted);font-size:13px;padding:6px 0;">Todavía no hay apuestas metidas.</div>`;
+        return;
+      }
+      el.innerHTML = state.bets.map((b) => `
+        <div class="bet-item">
+          <div>
+            <div><strong>${escapeHtml(b.player)}</strong> • ${escapeHtml(b.marketTitle)} (${b.pickLabel}) @ <strong>${Number(b.odd).toFixed(2)}</strong></div>
+            <div style="color:var(--text-muted);font-size:12px;">Mete ${fmtEur(b.stake)} → Gana ${fmtEur(b.potentialWin)}</div>
+          </div>
+          <div>
+            ${b.status === "won"
+              ? `<span class="badge-won">GANADA</span>`
+              : `<button type="button" class="btn-win" onclick="winBet('${b.id}')">Dar por ganada</button>`}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function lanzarCelebracionWinamax(premioEuros, fraseCustom) {
+      const overlay = document.getElementById("winaWinOverlay");
+      const amountEl = document.getElementById("winaWinAmount");
+      const banterEl = document.getElementById("winaWinBanter");
+      if (!overlay || !amountEl || !banterEl) return;
+
+      const valor = Number(premioEuros) || 0;
+      amountEl.textContent = `+${valor.toFixed(2).replace(".", ",")} €`;
+
+      const frase = fraseCustom || FRASES_GRACIA[Math.floor(Math.random() * FRASES_GRACIA.length)];
+      banterEl.textContent = `“${frase}”`;
+
+      overlay.classList.add("active");
+      if (navigator.vibrate) navigator.vibrate([80, 50, 120]);
+      lanzarDestellosWina(28);
+
+      clearTimeout(winaAutoCloseTimer);
+      winaAutoCloseTimer = setTimeout(() => cerrarCelebracionWina(), 6000);
+    }
+
+    function cerrarCelebracionWina() {
+      const overlay = document.getElementById("winaWinOverlay");
+      if (overlay) overlay.classList.remove("active");
+      clearTimeout(winaAutoCloseTimer);
+    }
+
+    function lanzarDestellosWina(cantidad) {
+      const colores = ["#f5b800", "#ff2a3c", "#ffffff", "#ffd43b"];
+      for (let i = 0; i < cantidad; i++) {
+        const spark = document.createElement("span");
+        spark.className = "wina-spark";
+        spark.style.left = `${Math.random() * 100}vw`;
+        spark.style.background = colores[i % colores.length];
+        spark.style.animationDuration = `${1.4 + Math.random() * 1.4}s`;
+        spark.style.animationDelay = `${Math.random() * 0.35}s`;
+        document.body.appendChild(spark);
+        setTimeout(() => spark.remove(), 3200);
+      }
+    }
+
+    renderAll();
+    initCloud();
+  </script>
+</body>
+</html>
